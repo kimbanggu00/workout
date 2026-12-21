@@ -1,6 +1,6 @@
 // 인터넷 없이도 앱이 열리게 해 주는 파일 (서비스 워커)
 // 앱을 고쳐서 다시 올릴 때는 아래 버전 숫자만 하나 올리면 모든 폰이 새 버전을 받아요.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'workout-log-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 
