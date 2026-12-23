@@ -54,11 +54,15 @@ header h1{font-size:26px;font-weight:900;line-height:1.15;margin:2px 0 0}
 .hleft{background:rgba(255,255,255,.18);color:#fff}
 #hdMac span b{font-size:15px}
 #status{font-size:13px;margin:8px 0 0}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.restbtn{min-height:30px;padding:0 12px;border-radius:16px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:700;flex:none}
+.restbtn.on{background:var(--acc);color:#0b1029;border-color:var(--acc)}
+.hbadge{background:var(--acc);color:#0b1029;font-weight:900;border-radius:10px;padding:0 8px;font-size:12px}
 #status:empty{display:none}
 </style>
 <header><div class="in">
   <div id="hToday">
-    <label class="dt" for="date" style="color:#fff;margin:0"><span id="dLabel"></span> ▾<input type="date" id="date" aria-label="날짜 바꾸기"></label><a href="#" id="goToday" class="dt" hidden style="color:var(--acc);font-weight:700;margin-left:8px;opacity:1">오늘로</a>
+    <div class="hrow"><span><label class="dt" for="date" style="color:#fff;margin:0"><span id="dLabel"></span> ▾<input type="date" id="date" aria-label="날짜 바꾸기"></label><a href="#" id="goToday" class="dt" hidden style="color:var(--acc);font-weight:700;margin-left:8px;opacity:1">오늘로</a></span><button type="button" id="restBtn" class="restbtn" hidden>오늘은 쉬기</button></div>
     <h1 id="hPart"></h1>
     <div class="sum" id="hSum"></div>
     <div class="prog"><i id="hBar" style="width:0"></i></div>
@@ -146,6 +150,45 @@ header h1{font-size:26px;font-weight:900;line-height:1.15;margin:2px 0 0}
 .extra{margin-top:10px;width:100%;border:2px dashed var(--line);color:var(--mute);font-weight:700}
 .exbox{display:flex;gap:8px;margin-top:10px}
 .exbox button{background:var(--band);color:#fff;font-weight:700;padding:0 16px;flex:none}
+.restc{background:var(--card);border-radius:18px;padding:20px 16px;text-align:center;margin:4px 0 8px}
+.restc .ic{font-size:38px;line-height:1.2}
+.restc b{display:block;font-size:21px;font-weight:900;margin-top:4px}
+.restc p{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.restc .tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:5px 12px;font-size:13px;font-weight:700;margin:0 0 12px}
+.restc button{width:100%;border:2px solid var(--band);color:var(--hi);font-weight:900}
+#sheet{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end}
+#sheet[hidden]{display:none!important}
+#sheet .dim{flex:1;background:rgba(11,16,41,.45)}
+#sheet .sh2{background:var(--bg);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-width:640px;width:100%;margin:0 auto}
+#sheet .sh2>b{display:block;font-size:19px;font-weight:900}
+#sheet .sh2>p{font-size:13px;color:var(--mute);margin:4px 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;background:var(--bg)}
+.opt i{font-style:normal;font-size:22px;line-height:1.2;flex:none}
+.opt strong{display:block;font-size:16px}
+.opt span{font-size:12px;color:var(--mute);display:block}
+.opt.hl{border-color:var(--band);background:var(--card)}
+.opt:disabled{opacity:.5}
+.scancel{width:100%;color:var(--mute);font-weight:700}
+.runc{background:var(--card);border-radius:18px;padding:14px;margin-top:14px}
+.runc h3{margin:0;font-size:16px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline}
+.runc h3 span{font-size:12px;color:var(--mute);font-weight:700}
+.rin{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;margin-top:10px}
+.rin label{margin-bottom:2px}
+.rin input{text-align:center;font-size:20px;font-weight:900;padding:6px;-moz-appearance:textfield;appearance:textfield}
+.rin input::-webkit-outer-spin-button,.rin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rprev{display:flex;justify-content:space-between;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mute)}
+.rprev b{color:var(--ink)}
+.rbtns{display:flex;gap:8px;margin-top:10px}
+.rbtns button{flex:1;border:2px solid var(--line);font-weight:700}
+.rbtns .go3{flex:2;background:var(--band);border-color:var(--band);color:#fff;font-weight:900}
+.rrow{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}
+.rrow .ic{font-size:20px;flex:none}
+.rrow div{flex:1}
+.rrow b{font-size:15px;display:block}
+.rrow small{font-size:12px;color:var(--mute)}
+.rrow button{min-height:34px;padding:0 8px;font-size:13px;color:var(--hi);font-weight:700;flex:none}
+.rrow .del{color:var(--mute)}
+.radd2{width:100%;margin-top:8px;border:2px dashed var(--line);color:var(--mute);font-weight:700;min-height:40px}
 </style>
 <section id="tab-today">
   <div id="curBox"></div>
@@ -155,6 +198,8 @@ header h1{font-size:26px;font-weight:900;line-height:1.15;margin:2px 0 0}
     <input id="exName" list="exList" placeholder="운동 이름 (예: 덤벨 컬)" aria-label="추가할 운동 이름"><datalist id="exList"></datalist>
     <button type="button" id="exGo">시작</button>
   </div>
+  <div id="runBox"></div>
+  <div id="sheet" hidden></div>
 </section>
 
 <!-- ===================== 기록 탭 ===================== -->
@@ -171,6 +216,7 @@ header h1{font-size:26px;font-weight:900;line-height:1.15;margin:2px 0 0}
 .set .v em{font-style:normal;font-weight:400;color:var(--mute);font-size:13px;display:block}
 .del{color:var(--mute);padding:0 12px;font-size:13px;flex:none}
 .del.arm{background:var(--red);color:#fff}
+.restnote{background:var(--card);border-radius:12px;padding:10px 12px;margin:4px 0 8px;font-weight:700;font-size:14px}
 </style>
 <section id="tab-log" hidden>
   <div class="nav"><button type="button" id="lPrev" aria-label="이전 날">‹</button><b id="lLabel"></b><button type="button" id="lNext" aria-label="다음 날">›</button></div>
@@ -210,12 +256,33 @@ header h1{font-size:26px;font-weight:900;line-height:1.15;margin:2px 0 0}
 .pr .kg{font-size:16px;font-weight:900;color:var(--hi)}
 .pr small{color:var(--mute);font-size:11px;display:block;text-align:right}
 .pr div>span:last-child{text-align:right;flex:none}
+.wtab{display:flex;gap:6px;margin:2px 0 10px}
+.wtab button{min-height:36px;padding:0 16px;border-radius:18px;background:var(--card);color:var(--mute);font-weight:700;font-size:14px}
+.wtab button.on{background:var(--ink);color:var(--bg)}
+.wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:10px}
+.wdays span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:12px;color:var(--mute);line-height:1.25}
+.wdays span b{font-size:12px;color:var(--ink)}
+.wdays span small{font-size:11px}
+.wdays span.do{background:var(--band);border-color:var(--band);color:#fff}
+.wdays span.do b{color:#fff}
+.wdays span.rs{background:var(--card);border-style:dashed}
+.wdays span.td{box-shadow:inset 0 -3px 0 var(--acc)}
+.rstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.rstat div{background:var(--card);border-radius:14px;padding:10px 8px;text-align:center}
+.rstat small{display:block;font-size:12px;color:var(--mute)}
+.rstat b{font-size:clamp(18px,5.4vw,22px);font-weight:900;white-space:nowrap}
+.rstat em{font-style:normal;font-size:12px;color:var(--mute);margin-left:1px}
 </style>
 <section id="tab-week" hidden>
+  <div class="wtab" id="wTab"></div>
+  <div id="wLift">
+  <div class="wdays" id="wDays"></div>
   <p class="wnote" id="wNote"></p>
   <div id="cats"></div>
   <h2>운동별 최고 기록</h2>
   <div id="pr"></div>
+  </div>
+  <div id="wRun" hidden></div>
 </section>
 
 <!-- ===================== 루틴 탭 ===================== -->
@@ -381,10 +448,26 @@ header h1{font-size:26px;font-weight:900;line-height:1.15;margin:2px 0 0}
 .adj p{margin:4px 0 8px;font-size:13px;color:var(--mute)}
 .adj .abtn button{min-height:42px;border:2px solid var(--line);font-weight:700}
 .adj .abtn .go2{border:0}
+.rund{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.rund .rt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rund .rt span{font-size:13px;color:var(--mute);font-weight:700}
+.rund .rt b{font-size:22px;font-weight:900}
+.rund p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.rund p em{font-style:normal;background:#e6f7ec;color:#137a3a;font-weight:900;border-radius:10px;padding:1px 8px}
+.rund .rs2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:700}
+.rund .rs2 small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+.rund .seg2{flex-wrap:nowrap;flex:none;gap:4px}
+.rund .seg2 button{min-height:34px;padding:0 10px;font-size:13px}
+.rnote{background:#fff8dc;border:2px solid var(--acc);border-radius:14px;padding:10px 12px;margin-top:10px;color:#3d3200}
+.rnote b{display:block;font-size:14px;font-weight:900}
+.rnote p{margin:4px 0 8px;font-size:12px;color:#5a4a00}
+.rnote .abtn button{min-height:38px;border:1px solid #e9d98f;background:#fff;color:#0b1029;font-weight:700}
+.rnote .abtn .go2{background:#0b1029;color:#fff;border:0}
 </style>
 <section id="tab-diet" hidden>
   <div class="nav"><button type="button" id="dPrev" aria-label="이전 날">‹</button><b id="ddLabel"></b><button type="button" id="dNext" aria-label="다음 날">›</button></div>
   <div id="adjBox"></div>
+  <div id="runDiet"></div>
   <div class="wcard">
     <div class="wtop"><b>체중</b><span id="wAvg"></span></div>
     <div class="wrow2"><input id="wIn" type="number" inputmode="decimal" step="0.1" min="20" placeholder="아침 체중 (kg)" aria-label="체중 kg"><button type="button" id="wSave">저장</button></div>
@@ -405,7 +488,7 @@ header h1{font-size:26px;font-weight:900;line-height:1.15;margin:2px 0 0}
       </div>
       <p class="wmeta" id="pWnote"></p>
       <div><label>직업</label><div class="seg2" data-pf="job"><button type="button" data-v="office">사무직</button><button type="button" data-v="nurse">간호사</button><button type="button" data-v="labor">노동직</button></div></div>
-      <div><label>주 운동 횟수</label><div class="seg2 tr" data-pf="train"><button type="button" data-v="0">안 함</button><button type="button" data-v="1">1회</button><button type="button" data-v="2">2회</button><button type="button" data-v="3">3회</button><button type="button" data-v="4">4회</button><button type="button" data-v="5">5회</button><button type="button" data-v="6">6회</button><button type="button" data-v="7">7회</button></div></div>
+      <div><label>주 웨이트 횟수 <small style="font-weight:400">(러닝은 기록한 만큼 따로 더해져요)</small></label><div class="seg2 tr" data-pf="train"><button type="button" data-v="0">안 함</button><button type="button" data-v="1">1회</button><button type="button" data-v="2">2회</button><button type="button" data-v="3">3회</button><button type="button" data-v="4">4회</button><button type="button" data-v="5">5회</button><button type="button" data-v="6">6회</button><button type="button" data-v="7">7회</button></div></div>
       <div><label>목표</label><div class="seg2" data-pf="goal"><button type="button" data-v="diet">다이어트</button><button type="button" data-v="bulk">벌크업</button></div></div>
       <div><label>속도</label><div class="spd" id="spd"></div></div>
       <div id="calcOut"></div>
@@ -465,6 +548,27 @@ nav.tabs svg{width:22px;height:22px}
   let logDay = today(), wk = weekStart(today()), rtDay = dayOf(today());
   let armed = null;            // 삭제 확인 대기 중인 id
   let lastSaved = null, toastTimer = null;
+  let plans = [], runs = [];   // plans: 날짜별 쉬기/미루기, runs: 러닝 기록
+  let wkView = 'lift', runOpen = false, runEdit = null, sheetOpen = false;
+  const got = new Set();       // 불러온 저장소 이름들 (자동 조정은 다 불러온 뒤에만)
+
+  // ---------- 쉬기 / 미루기 ----------
+  const planOn = d => plans.find(p => p.date === d);
+  const srcDay = d => planOn(d)?.src || dayOf(d);            // 그날 보여 줄 루틴 요일 (미룬 날이면 원래 요일)
+  const isRest = d => !!planOn(d)?.rest;
+  const partOf = day => routine.find(x => x.day === day && x.part)?.part || `${day}요일 루틴`;
+  const hasRoutine = day => routine.some(x => x.day === day && x.name !== '휴식');
+
+  // ---------- 러닝 ----------
+  const runsOn = d => runs.filter(r => r.date === d).sort((a, b) => a.ts - b.ts);
+  const runPct = () => (profile.runPct ?? 50);
+  const runKcal = l => l.reduce((a, r) => a + (+r.kcal || 0), 0);
+  const runBonus = d => Math.round(runKcal(runsOn(d)) * runPct() / 100 / 10) * 10;   // 뛴 칼로리 × 보충 비율
+  // a~b 사이 하루 평균 러닝 소비 (실측 유지 칼로리에서 빼는 값)
+  const runAvg = (a, b) => runKcal(runs.filter(r => r.date >= a && r.date <= b)) / Math.max(1, Math.round((parse(b) - parse(a)) / 864e5) + 1);
+  const hm = m => { m = Math.round(m); const h = Math.floor(m / 60); return h ? `${h}시간 ${m % 60}분` : `${m}분`; };
+  const hmShort = m => { m = Math.round(m); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+  const pace = (km, m) => { if (!(km > 0 && m > 0)) return '-'; const sec = Math.round(m * 60 / km); return `${Math.floor(sec / 60)}'${String(sec % 60).padStart(2, '0')}"`; };
 
   const status = m => { $('status').textContent = m; };
 
@@ -535,7 +639,7 @@ nav.tabs svg{width:22px;height:22px}
   const setsOn = (d, name) => rows.filter(r => r.date === d && r.exercise === name).sort((a, b) => a.ts - b.ts);
   // 오늘 할 운동 목록: 그 요일 루틴 + 루틴에 없지만 오늘 한 운동
   function todayItems(){
-    const plan = routine.filter(x => x.day === dayOf(date) && x.name !== '휴식').sort((a, b) => a.order - b.order).map(x => effPlan(x, date));
+    const plan = (isRest(date) ? [] : routine.filter(x => x.day === srcDay(date) && x.name !== '휴식')).sort((a, b) => a.order - b.order).map(x => effPlan(x, date));
     const names = new Set(plan.map(x => x.name));
     const extra = [...new Set(rows.filter(r => r.date === date && !names.has(r.exercise)).sort((a,b) => a.ts - b.ts).map(r => r.exercise))]
       .map(n => ({ name: n, extra: true }));
@@ -595,14 +699,21 @@ nav.tabs svg{width:22px;height:22px}
     const all = rows.filter(r => r.date === date);
     const planned = plan.reduce((a, x) => a + planSets(x), 0);
     const doneEx = plan.filter(isDone).length;
-    const rest = routine.find(x => x.day === dayOf(date) && x.name === '휴식');
+    const rest = routine.find(x => x.day === srcDay(date) && x.name === '휴식');
+    const rp = planOn(date), resting = !!rp?.rest;
 
     // 상단
     $('dLabel').textContent = date === today() ? `오늘 · ${label(date)}` : label(date);
     $('goToday').hidden = date === today();
-    $('hPart').textContent = plan[0]?.part || (rest ? '휴식일' : `${dayOf(date)}요일`);
+    $('hPart').textContent = resting ? '휴식일' : plan[0]?.part || (rest ? '휴식일' : `${dayOf(date)}요일`);
     $('hSum').innerHTML = `<span><b>${all.length}</b>${planned ? `/ ${planned}세트` : '세트'}</span><span><b>${fmt(all.reduce((a, r) => a + r.weight * r.reps, 0))}</b>kg</span>` +
-      (plan.length ? `<span><b>${doneEx}</b>/ ${plan.length} 운동 완료</span>` : '');
+      (plan.length ? `<span><b>${doneEx}</b>/ ${plan.length} 운동 완료</span>` : '') +
+      (!resting && rp?.from ? `<span>↪ ${esc(label(rp.from))}에서 미룸</span>` : '');
+    // 오늘은 쉬기 버튼: 오늘·앞날이고, 할 루틴이 있거나 이미 쉬는 중일 때
+    const rb = $('restBtn');
+    rb.hidden = date < today() || !(plan.length || resting);
+    rb.textContent = resting ? '휴식 중' : date === today() ? '오늘은 쉬기' : '이날은 쉬기';
+    rb.classList.toggle('on', resting);
     $('hBar').style.width = (planned ? Math.min(100, all.filter(r => plan.some(x => x.name === r.exercise)).length / planned * 100) : 0) + '%';
 
     // 펼칠 운동 정하기: 고른 운동 → 아직 안 끝난 첫 운동
@@ -610,7 +721,10 @@ nav.tabs svg{width:22px;height:22px}
     const x = items.find(i => i.name === curName);
 
     if (!x) {
-      $('curBox').innerHTML = rest ? `<div class="finish"><b>오늘은 휴식일</b>${esc(rest.note || '')}</div>`
+      $('curBox').innerHTML = resting ? `<div class="restc"><div class="ic">😴</div><b>${date === today() ? '오늘은' : '이날은'} 쉬는 날</b>
+          <p>${rp.mode === 'postpone' ? `${esc(partOf(rp.src))}는 ${esc(label(shift(date, 1)))}로 미뤘어요.` : `이번 주 ${esc(partOf(rp.src))}는 건너뛰었어요.`}<br>목표 칼로리는 그대로예요. 러닝은 아래에서 기록할 수 있어요.</p>
+          <span class="tag">${rp.mode === 'postpone' ? '내일로 미룸' : '건너뛰기'}</span><button type="button" id="unRest">다시 운동하기</button></div>`
+        : rest ? `<div class="finish"><b>오늘은 휴식일</b>${esc(rest.note || '')}</div>`
         : plan.length ? `<div class="finish"><b>오늘 루틴 완료!</b>${all.length}세트 · ${fmt(all.reduce((a, r) => a + r.weight * r.reps, 0))}kg</div>`
         : routineLoaded && !routine.length ? `<div class="welcome"><b>운동 기록에 오신 걸 환영해요</b><p>아래 순서대로 시작해 보세요. 기록은 이 폰에만 저장돼요.</p>
             <button type="button" data-go="diet"><span>1</span>내 정보 입력 (식단 탭 → 내 정보 · 목표 칼로리)</button>
@@ -652,6 +766,81 @@ nav.tabs svg{width:22px;height:22px}
       return `<button type="button" class="row ${cls}" data-cur="${esc(i.name)}"><span class="chk"></span><span class="n">${esc(i.name)}</span><span class="p">${right}${esc(i.extra ? `${d}세트` : shortPlan(i))}</span></button>`;
     }).join('');
     $('exList').innerHTML = [...new Set([...rows.map(r => r.exercise), ...routine.map(r => r.name)])].filter(n => n !== '휴식').map(n => `<option value="${esc(n)}">`).join('');
+    renderRun();
+    renderSheet();
+  }
+
+  // ---------- 쉬기 선택 창 ----------
+  function renderSheet(){
+    const box = $('sheet');
+    if (!sheetOpen) { box.hidden = true; box.innerHTML = ''; return; }
+    const src = srcDay(date), tmr = shift(date, 1), wrap = dayOf(tmr) === src;
+    const tOwn = isRest(tmr) ? null : srcDay(tmr);
+    const tText = wrap ? '다음 주 같은 요일과 겹쳐서 미룰 수 없어요.'
+      : `${label(tmr)}에 ${partOf(src)}를 해요. ` + (tOwn && tOwn !== src && hasRoutine(tOwn) ? `그날 루틴(${partOf(tOwn)})은 이번 주 건너뛰어요.` : '그날은 원래 루틴이 없어서 겹치지 않아요.');
+    box.hidden = false;
+    box.innerHTML = `<div class="dim" data-rest="cancel"></div><div class="sh2" role="dialog" aria-modal="true" aria-label="쉬는 방법 고르기">
+      <b>${date === today() ? '오늘은' : '이날은'} 쉬어요</b><p>${esc(partOf(src))}는 어떻게 할까요? 목표 칼로리는 그대로예요.</p>
+      <button type="button" class="opt hl" data-rest="skip"><i>⏭</i><div><strong>건너뛰기</strong><span>이번 주 ${esc(partOf(src))}는 쉬고, 다음 날부터 원래 순서대로 해요.</span></div></button>
+      <button type="button" class="opt" data-rest="postpone" ${wrap ? 'disabled' : ''}><i>↪</i><div><strong>내일로 미루기</strong><span>${esc(tText)}</span></div></button>
+      <button type="button" class="scancel" data-rest="cancel">취소</button></div>`;
+  }
+  async function setRest(mode){
+    const src = srcDay(date), tmr = shift(date, 1), from = planOn(date)?.from || '';
+    if (mode === 'postpone' && dayOf(tmr) === src) mode = 'skip';               // 다음 주 같은 요일과 겹치면 건너뛰기
+    await db.doc('plans/' + date).set({ date, rest: true, mode, src, from, ts: Date.now() });
+    if (mode === 'postpone') await db.doc('plans/' + tmr).set({ date: tmr, rest: false, src, from: date, ts: Date.now() });
+    sheetOpen = false; curName = null;
+    toast(mode === 'postpone' ? `✓ ${partOf(src)}를 ${label(tmr)}로 미뤘어요` : `✓ 이번 주 ${partOf(src)}는 건너뛰어요`, false);
+    render(true);
+  }
+  async function unRest(){
+    const p = planOn(date); if (!p) return;
+    const tmr = shift(date, 1), t = planOn(tmr);
+    if (p.mode === 'postpone' && t && t.from === date && !t.rest) await db.doc('plans/' + tmr).delete();   // 내일로 옮긴 것도 되돌림
+    if (p.from) await db.doc('plans/' + date).set({ date, rest: false, src: p.src, from: p.from, ts: Date.now() });   // 미뤄 온 날이면 미뤄 온 루틴으로
+    else await db.doc('plans/' + date).delete();
+    curName = null; toast('✓ 다시 운동하는 날로 바꿨어요', false); render(true);
+  }
+
+  // ---------- 러닝 카드 (오늘 탭) ----------
+  function renderRun(){
+    const box = $('runBox'), list = runsOn(date);
+    const keep = $('rKm') ? { km: $('rKm').value, h: $('rH').value, m: $('rM').value } : null;   // 입력 중이던 값은 지킴
+    const form = !list.length || runOpen || runEdit;
+    box.innerHTML = `<div class="runc"><h3>🏃 러닝<span>${list.length ? `오늘 ${list.length}회 · ${num(list.reduce((a, r) => a + r.km, 0))}km` : '거리와 시간만 넣으세요'}</span></h3>
+      ${list.map(r => `<div class="rrow"><span class="ic">🏃</span><div><b>${num(r.km)}km · ${hm(r.min)}</b><small>${pace(r.km, r.min)}/km · 소비 약 ${fmt(r.kcal)}kcal · 식단 +${fmt(Math.round(r.kcal * runPct() / 1000) * 10)}kcal</small></div>
+        <button type="button" data-runedit="${esc(r.id)}">수정</button><button type="button" class="del${armed === r.id ? ' arm' : ''}" data-rundel="${esc(r.id)}">${armed === r.id ? '정말 삭제' : '삭제'}</button></div>`).join('')}
+      ${form ? `<div class="rin"><div><label for="rKm">거리 (km)</label><input id="rKm" type="number" inputmode="decimal" step="0.1" min="0" placeholder="5.0"></div>
+        <div><label for="rH">시간</label><input id="rH" type="number" inputmode="numeric" step="1" min="0" placeholder="0"></div>
+        <div><label for="rM">분</label><input id="rM" type="number" inputmode="numeric" step="1" min="0" max="59" placeholder="30"></div></div>
+        <p class="rprev" id="rPrev"></p>
+        <div class="rbtns">${list.length ? '<button type="button" id="runCancel">취소</button>' : ''}<button type="button" class="go3" id="runSave">${runEdit ? '수정 저장' : '러닝 저장'}</button></div>`
+        : `<button type="button" class="radd2" id="runMore">＋ 한 번 더 기록</button>`}</div>`;
+    if (form) {
+      const ed = runEdit && runs.find(r => r.id === runEdit);
+      const v = keep || (ed ? { km: ed.km, h: Math.floor(ed.min / 60), m: Math.round(ed.min % 60) } : { km: '', h: '', m: '' });
+      $('rKm').value = v.km; $('rH').value = v.h; $('rM').value = v.m;
+      runPrev();
+    }
+  }
+  const runW = () => calc()?.w || +profile.weight || 70;
+  const runIn = () => ({ km: num(parseFloat($('rKm').value) || 0), min: (parseInt($('rH').value, 10) || 0) * 60 + (parseInt($('rM').value, 10) || 0) });
+  // 러닝 소비 칼로리 ≈ 체중 × 거리 × 0.9 (가만히 있어도 쓰는 칼로리를 뺀 값)
+  const runBurn = km => Math.round(runW() * km * 0.9 / 10) * 10;
+  function runPrev(){
+    const { km, min } = runIn(), out = $('rPrev'); if (!out) return;
+    out.innerHTML = km > 0 ? `<span>페이스 <b>${pace(km, min)}/km</b></span><span>소비 약 <b>${fmt(runBurn(km))}kcal</b> · 식단 <b>+${fmt(Math.round(runBurn(km) * runPct() / 1000) * 10)}</b></span>` : '<span>거리(km)와 걸린 시간을 넣으세요.</span>';
+  }
+  async function saveRun(){
+    const { km, min } = runIn();
+    if (!(km > 0 && km < 200)) { status('거리를 확인해 주세요.'); $('rKm').focus(); return; }
+    if (!(min > 0)) { status('걸린 시간을 넣어 주세요.'); $('rM').focus(); return; }
+    const old = runEdit && runs.find(r => r.id === runEdit), id = old ? old.id : newId();
+    await db.doc('runs/' + id).set({ date: old ? old.date : date, km, min, kcal: runBurn(km), ts: old ? old.ts : Date.now() });
+    status(''); runOpen = false; runEdit = null;
+    if ($('rKm')) { $('rKm').value = ''; $('rH').value = ''; $('rM').value = ''; }   // 저장하면 입력 칸이 닫힐 수 있음
+    toast(`✓ 러닝 ${km}km · ${hm(min)} 저장됨`, false); render();
   }
 
   // ---------- 기록 탭 ----------
@@ -660,10 +849,14 @@ nav.tabs svg{width:22px;height:22px}
     const day = rows.filter(r => r.date === logDay).sort((a, b) => a.ts - b.ts);
     const groups = {};
     day.forEach(r => (groups[r.exercise] ??= []).push(r));
-    $('log').innerHTML = day.length ? Object.entries(groups).map(([ex, list]) =>
+    const lp = planOn(logDay), lr = runsOn(logDay);
+    const head = (lp?.rest ? `<p class="restnote">😴 휴식 · ${lp.mode === 'postpone' ? `${esc(partOf(lp.src))} 내일로 미룸` : `${esc(partOf(lp.src))} 건너뜀`}</p>` : '') +
+      (lr.length ? `<div class="grp"><h3>🏃 러닝<small>${num(lr.reduce((a, r) => a + r.km, 0))}km · ${hm(lr.reduce((a, r) => a + r.min, 0))}</small></h3>` +
+        lr.map((r, i) => `<div class="set"><span class="k">${i + 1}</span><span class="v">${num(r.km)}km · ${hm(r.min)}<em>${pace(r.km, r.min)}/km · 소비 약 ${fmt(r.kcal)}kcal</em></span><button type="button" class="del${armed === r.id ? ' arm' : ''}" data-rundel="${esc(r.id)}">${armed === r.id ? '정말 삭제' : '삭제'}</button></div>`).join('') + '</div>' : '');
+    $('log').innerHTML = head + (day.length ? Object.entries(groups).map(([ex, list]) =>
       `<div class="grp"><h3>${esc(ex)}<small>${list.length}세트 · ${fmt(list.reduce((a, r) => a + r.weight * r.reps, 0))}kg</small></h3>` +
       list.map((r, i) => `<div class="set"><span class="k">${i + 1}</span><span class="v">${num(r.weight)}kg × ${r.reps}회${r.memo ? `<em>${esc(r.memo)}</em>` : ''}</span><button type="button" class="del${armed === r.id ? ' arm' : ''}" data-del="${esc(r.id)}">${armed === r.id ? '정말 삭제' : '삭제'}</button></div>`).join('') +
-      `</div>`).join('') : `<p class="empty">${loaded ? '이 날은 기록이 없어요.' : '기록을 불러오는 중…'}</p>`;
+      `</div>`).join('') : head ? '' : `<p class="empty">${loaded ? '이 날은 기록이 없어요.' : '기록을 불러오는 중…'}</p>`);
   }
 
   // ---------- 주간 탭 ----------
@@ -685,7 +878,16 @@ nav.tabs svg{width:22px;height:22px}
   }
 
   function renderWeek(){
+    $('wTab').innerHTML = [['lift', '웨이트'], ['run', '러닝']].map(([k, t]) => `<button type="button" data-wv="${k}" class="${wkView === k ? 'on' : ''}">${t}</button>`).join('');
+    $('wLift').hidden = wkView !== 'lift'; $('wRun').hidden = wkView !== 'run';
+    if (wkView === 'run') { renderRunWeek(); return; }
     const ws = weekStart(today());
+    // 이번 주 요일별: 운동한 날 / 쉰 날
+    $('wDays').innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const d = shift(ws, i), did = rows.some(r => r.date === d), p = planOn(d);
+      const cls = did ? 'do' : p?.rest ? 'rs' : '', txt = did ? '✓' : p?.rest ? '휴식' : d > today() ? '' : (hasRoutine(srcDay(d)) ? '−' : '');
+      return `<span class="${cls}${d === today() ? ' td' : ''}"><b>${DAYS[i]}</b><small>${txt}</small></span>`;
+    }).join('');
     const weeks = Array.from({ length: 4 }, (_, i) => shift(ws, -7 * (3 - i)));   // 3주 전 ~ 이번 주
     $('wNote').textContent = `최근 4주 볼륨 (무게 × 횟수 합계, kg) · 이번 주 ${label(ws).replace(/ \(.\)/, '')}부터`;
     const tagged = rows.map(r => ({ ...r, cat: catOf(r.exercise, r.date) }));
@@ -708,6 +910,29 @@ nav.tabs svg{width:22px;height:22px}
       const items = list.filter(r => catOf(r.exercise, r.date) === c).sort((p, q) => q.weight - p.weight);
       return items.length ? `<h3 class="prh">${esc(name)}</h3><div class="pr">${items.map(r => `<div><span class="name">${esc(r.exercise)}</span><span><span class="kg">${num(r.weight)}kg × ${r.reps}</span><small>${esc(label(r.date))}</small></span></div>`).join('')}</div>` : '';
     }).join('') : `<p class="empty">기록이 쌓이면 여기에 최고 무게가 정리돼요.</p>`;
+  }
+
+  // 주간 탭 러닝 화면
+  function renderRunWeek(){
+    const ws = weekStart(today()), weeks = Array.from({ length: 4 }, (_, i) => shift(ws, -7 * (3 - i)));
+    const inW = w => { const end = shift(w, 7); return runs.filter(r => r.date >= w && r.date < end); };
+    const tw = inW(ws), km = tw.reduce((a, r) => a + r.km, 0), mins = tw.reduce((a, r) => a + r.min, 0);
+    const kms = weeks.map(w => num(inW(w).reduce((a, r) => a + r.km, 0))), max = Math.max(...kms);
+    const longest = [...runs].sort((a, b) => b.km - a.km || a.date.localeCompare(b.date))[0];
+    const fastest = runs.filter(r => r.km >= 1 && r.min > 0).sort((a, b) => a.min / a.km - b.min / b.km)[0];
+    if (!runs.length) { $('wRun').innerHTML = `<p class="empty">오늘 탭 아래 러닝 카드에서 기록하면 여기에 정리돼요.</p>`; return; }
+    $('wRun').innerHTML = `<div class="wdays">${Array.from({ length: 7 }, (_, i) => { const d = shift(ws, i), k = runsOn(d).reduce((a, r) => a + r.km, 0);
+        return `<span class="${k ? 'do' : ''}${d === today() ? ' td' : ''}"><b>${DAYS[i]}</b><small>${k ? num(k) : ''}</small></span>`; }).join('')}</div>
+      <p class="wnote">이번 주 ${tw.length}회 · 평균 페이스 ${pace(km, mins)}/km</p>
+      <div class="rstat"><div><small>거리</small><b>${num(km)}</b><em>km</em></div><div><small>시간</small><b>${hmShort(mins)}</b></div><div><small>소비</small><b>${fmt(runKcal(tw))}</b><em>kcal</em></div></div>
+      <div class="cat"><div class="ch"><b>최근 4주 거리</b><span>km</span></div>
+        ${weeks.map((w, i) => { const d = parse(w), top = max && kms[i] === max;
+          return `<div class="bar${i === 3 ? ' now' : ''}${top ? ' best' : ''}"><span>${i === 3 ? '이번 주' : `${d.getMonth() + 1}/${d.getDate()}주`}</span><i style="width:${max ? Math.max(2, kms[i] / max * 100) : 2}%"></i><em>${kms[i]}km</em></div>`; }).join('')}
+        <p class="cmp">${kms[2] ? `지난주보다 ${diff(kms[3], kms[2], 'km')}` : ''}</p></div>
+      <h2>러닝 최고 기록</h2>
+      <div class="pr"><div><span class="name">가장 긴 거리</span><span><span class="kg">${num(longest.km)}km</span><small>${esc(label(longest.date))} · ${hm(longest.min)}</small></span></div>
+        ${fastest ? `<div><span class="name">가장 빠른 페이스</span><span><span class="kg">${pace(fastest.km, fastest.min)}/km</span><small>${esc(label(fastest.date))} · ${num(fastest.km)}km</small></span></div>` : ''}
+        <div><span class="name">누적 거리</span><span><span class="kg">${num(runs.reduce((a, r) => a + r.km, 0))}km</span><small>${runs.length}회</small></span></div></div>`;
   }
 
   // ---------- 루틴 탭 ----------
@@ -759,7 +984,7 @@ nav.tabs svg{width:22px;height:22px}
     const a = avgRange(start, shift(start, 6)), b = avgRange(shift(start, 7), end);
     if (days.length < 10 || a === null || b === null) return null;
     const intake = days.reduce((s, k) => s + k, 0) / days.length;
-    return intake + (a - b) * 7700 / 7;                       // 1주 동안 빠진 kg × 7,700 ÷ 7일
+    return intake + (a - b) * 7700 / 7 - runAvg(start, end);  // 1주 동안 빠진 kg × 7,700 ÷ 7일, 러닝 소비는 뺌 (뛴 날에 따로 더함)
   }
 
   // ---------- 목표 칼로리 계산 ----------
@@ -802,6 +1027,41 @@ nav.tabs svg{width:22px;height:22px}
     return { ws, a, b, actual, r, delta, why };
   }
 
+  // 메인 세트(자동 목표 운동)를 2주 연속 실패한 운동 이름
+  function liftMiss(ws){
+    for (const x of routine.filter(r => r.prog)) {
+      const res = [shift(ws, -14), shift(ws, -7)].map(w => {
+        const t = weekTarget(x, w), end = shift(w, 7), l = rows.filter(r => r.exercise === x.name && r.date >= w && r.date < end);
+        if (!l.length) return null;
+        const main = l.filter(r => r.weight >= t.w);
+        return main.length >= x.prog.sets && Math.min(...main.map(r => r.reps)) >= t.r;
+      });
+      if (res[0] === false && res[1] === false) return x.name;
+    }
+    return '';
+  }
+  const saveNow = () => { clearTimeout(saveTimer); saveTimer = null; db?.doc('settings/profile').set({ ...profile }).catch(() => status('내 정보를 저장하지 못했어요.')); };
+  // 2주마다: 체중이 너무 빨리 빠지거나 메인 세트를 연속 실패 → 100%, 체중이 그대로 → 0%, 주 0.3~0.7kg → 50%
+  function runAutoCheck(){
+    if (!db || !loaded || !routineLoaded || saveTimer || !['settings', 'weights', 'runs'].every(c => got.has(c))) return;
+    if (profile.goal !== 'diet' || !runs.length) return;
+    const ws = weekStart(today());
+    if (!profile.runCheck) { profile.runCheck = weekStart(runs.reduce((a, r) => r.date < a ? r.date : a, today())); saveNow(); return; }   // 처음 뛴 주부터 2주 세기
+    if (ws < shift(profile.runCheck, 14)) return;
+    const from = shift(ws, -14), to = shift(ws, -1);
+    const cnt = runs.filter(r => r.date >= from && r.date <= to).length;
+    const a = avgRange(from, shift(ws, -8)), b = avgRange(shift(ws, -7), to);
+    profile.runCheck = ws;
+    if (cnt < 2 || a === null || b === null) { saveNow(); return; }               // 러닝 2회 미만이거나 체중 기록이 부족하면 확인 안 함
+    const loss = a - b, miss = liftMiss(ws), cur = runPct();
+    let next = cur, why = '';
+    if (loss > 1 || miss) { next = 100; why = loss > 1 ? `지난 2주 동안 체중이 주 ${loss.toFixed(2)}kg씩 빠졌어요. 너무 빨라서 뛴 만큼 다 먹도록 바꿨어요.` : `${miss} 메인 세트를 2주 연속 실패했어요. 회복을 위해 뛴 만큼 다 먹도록 바꿨어요.`; }
+    else if (loss < 0.2) { next = 0; why = `지난 2주 동안 체중이 거의 그대로예요 (주 ${loss.toFixed(2)}kg). 러닝 보충을 빼서 감량을 이어 가요.`; }
+    else if (loss >= 0.3 && loss <= 0.7) { next = 50; why = `체중이 알맞게 빠지고 있어요 (주 ${loss.toFixed(2)}kg). 기본값 50%로 맞췄어요.`; }
+    if (next !== cur) { profile.runNote = { ws, from: cur, to: next, why, seen: false, prevAdj: profile.adjWeek || '' }; profile.runPct = next; profile.adjWeek = ws; }   // 이번 주 칼로리 제안은 쉼
+    saveNow();
+  }
+
   // ---------- 음식 계산 ----------
   const foodBy = name => foods.find(f => f.name === name.trim());
   const unitOf = f => f?.base === 'ea' ? '개' : 'g';
@@ -814,14 +1074,16 @@ nav.tabs svg{width:22px;height:22px}
   function renderDiet(){
     const t = today();
     $('ddLabel').textContent = dDate === t ? `오늘 · ${label(dDate)}` : label(dDate);
+    runAutoCheck();
     const c = calc(), s = sumOf(mealsOn(dDate));
+    const bonus = c ? runBonus(dDate) : 0, T = c ? r10(c.target) + bonus : 0;     // 뛴 날은 러닝 보충만큼 더 먹어도 돼요 (대부분 탄수로)
 
     // 상단 요약
-    const over = c ? s.kcal - c.target : 0;
-    $('hdKcal').innerHTML = `<b>${fmt(s.kcal)}</b>${c ? ` / ${fmt(r10(c.target))}kcal` : 'kcal'}${c ? (over > 0 ? ` <em class="hov">${fmt(over)}kcal 초과</em>` : ` <em class="hleft">${fmt(-over)}kcal 남음</em>`) : ''}`;
-    $('hdBar').style.width = c ? Math.min(100, s.kcal / c.target * 100) + '%' : '0';
+    const over = c ? s.kcal - T : 0;
+    $('hdKcal').innerHTML = `<b>${fmt(s.kcal)}</b>${c ? ` / ${fmt(T)}kcal` : 'kcal'}${c ? (over > 0 ? ` <em class="hov">${fmt(over)}kcal 초과</em>` : ` <em class="hleft">${fmt(-over)}kcal 남음</em>`) : ''}`;
+    $('hdBar').style.width = c ? Math.min(100, s.kcal / T * 100) + '%' : '0';
     $('hdBar').style.background = over > 0 ? 'var(--red)' : '';
-    $('hdMac').innerHTML = c ? `<span>탄수 <b>${g1(s.c)}</b>/${g1(c.carb)}g</span><span>단백질 <b>${g1(s.p)}</b>/${g1(c.prot)}g~</span><span>지방 <b>${g1(s.f)}</b>/${g1(c.fat)}g</span>`
+    $('hdMac').innerHTML = c ? `<span>탄수 <b>${g1(s.c)}</b>/${g1(c.carb + bonus / 4)}g</span><span>단백질 <b>${g1(s.p)}</b>/${g1(c.prot)}g~</span><span>지방 <b>${g1(s.f)}</b>/${g1(c.fat)}g</span>`
       : `<span>아래 '내 정보 · 목표 칼로리'를 입력하면 목표가 나와요</span>`;
 
     // 월요일 조정 카드
@@ -829,6 +1091,18 @@ nav.tabs svg{width:22px;height:22px}
     $('adjBox').innerHTML = adj ? `<div class="adj"><b>이번 주 칼로리 조정 ${adj.delta ? `추천: ${adj.delta > 0 ? '+' : ''}${adj.delta}kcal` : ''}</b>
       <p>지난주 평균 ${adj.b.toFixed(1)}kg (그 전 주 ${adj.a.toFixed(1)}kg) · 주 ${(adj.actual * 100).toFixed(2)}% ${profile.goal === 'diet' ? '감량' : '증가'} (목표 ${(adj.r * 100).toFixed(2)}%)<br>${esc(adj.why)}</p>
       <div class="abtn">${adj.delta ? `<button type="button" class="go2" id="adjYes">적용하기</button><button type="button" id="adjNo">이번 주는 그대로</button>` : `<button type="button" class="go2" id="adjNo">확인</button>`}</div></div>` : '';
+
+    // 러닝 보충 카드 (러닝 기록이 있을 때)
+    const dr = runsOn(dDate), note = profile.runNote, diet = profile.goal === 'diet';
+    const showNote = note && !note.seen && note.ws === weekStart(t) && dDate === t;
+    $('runDiet').innerHTML = c && (runs.length || showNote) ? `<div class="rund">
+      <div class="rt"><span>${dDate === t ? '오늘' : '이날'} 목표</span><b>${fmt(T)}kcal</b></div>
+      <p>기본 ${fmt(r10(c.target))}${dr.length ? ` <em>+ 러닝 ${fmt(bonus)}</em> (${num(dr.reduce((a, r) => a + r.km, 0))}km · 소비 약 ${fmt(runKcal(dr))}kcal의 ${runPct()}%)` : ' · 이날은 러닝 기록이 없어요'}</p>
+      <div class="rs2"><span>러닝 보충 비율<small>${diet ? '자동 · 2주마다 체중·근력을 보고 바꿔요' : '벌크업은 직접 골라요'}</small></span>
+        <div class="seg2">${[0, 50, 100].map(v => `<button type="button" data-rp="${v}" class="${runPct() === v ? 'on' : ''}">${v}%</button>`).join('')}</div></div>
+      ${showNote ? `<div class="rnote"><b>🔄 러닝 보충을 ${note.from}% → ${note.to}%로 바꿨어요</b><p>${esc(note.why)}${note.prevAdj !== note.ws ? ' 이번 주 칼로리 조정 제안은 쉬어요.' : ''}</p>
+        <div class="abtn"><button type="button" id="rnUndo">되돌리기</button><button type="button" class="go2" id="rnOk">확인</button></div></div>` : ''}
+    </div>` : '';
 
     // 체중
     const wd = wOn(dDate);
@@ -883,7 +1157,7 @@ nav.tabs svg{width:22px;height:22px}
   }
 
   // ---------- 음식 검색 ----------
-  const FOOD_CATS = ['밥·면·빵', '고기', '생선·해산물', '계란·유제품·두부', '채소', '과일', '간식·음료', '보충제', '편의점', '외식', '양념·기름', '내 음식'];
+  const FOOD_CATS = ['밥·면·빵', '고기', '생선·해산물', '계란·유제품·두부', '채소', '과일', '간식·음료', '보충제', '미트리', '닥터유', '편의점', '외식', '양념·기름', '내 음식'];
   const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
   // '닭가슴살' → 'ㄷㄱㅅㅅ' (초성만 뽑기)
   const cho = t => [...t].map(ch => { const k = ch.charCodeAt(0) - 0xAC00; return k >= 0 && k < 11172 ? CHO[Math.floor(k / 588)] : ch; }).join('');
@@ -965,6 +1239,7 @@ nav.tabs svg{width:22px;height:22px}
       ${c.floored ? '<p class="warn">기초대사량 아래로 내려가서 기초대사량에 맞췄어요. 속도를 낮추는 걸 추천해요.</p>' : ''}
       <div class="mac"><div><small>추천 탄수화물</small><b>${g1(c.carb)}g</b></div><div><small>최소 단백질</small><b>${g1(c.prot)}g~</b></div><div><small>추천 지방</small><b>${g1(c.fat)}g</b></div></div>
       <p class="wmeta">최소 단백질 = 체중 × ${c.per.toFixed(1)}g. 단백질을 더 먹은 날은 그만큼 탄수를 줄이면 칼로리가 맞아요.</p>
+      <p class="wmeta">러닝은 여기 들어 있지 않아요. 뛴 날에만 소비 칼로리의 ${runPct()}%를 더해요. 실측 유지 칼로리도 러닝 소비를 빼고 계산해요.</p>
     </div>`;
   }
 
@@ -1018,6 +1293,7 @@ nav.tabs svg{width:22px;height:22px}
 
   // ---------- 식단 탭 입력 처리 ----------
   document.addEventListener('input', e => {
+    if (e.target.closest('.rin')) { runPrev(); return; }
     const panel = e.target.closest('.panel');
     if (panel && (e.target.matches('.aFood') || e.target.matches('.aAmt'))) {
       if (e.target.matches('.aFood')) { panel.dataset.picked = ''; renderHits(panel); }
@@ -1041,6 +1317,13 @@ nav.tabs svg{width:22px;height:22px}
     }
     if ((b = el('[data-tm]'))) { profile.tdeeMode = b.dataset.tm; renderDiet(); saveProfile(); return; }
     if ((b = el('[data-speed]'))) { profile.speed = +b.dataset.speed; renderDiet(); saveProfile(); return; }
+    // 러닝 보충 비율 (직접 고르면 다음 2주 확인까지 그 값 유지)
+    if ((b = el('[data-rp]'))) { profile.runPct = +b.dataset.rp; if (profile.runNote) profile.runNote.seen = true; renderDiet(); saveProfile(); return; }
+    if (el('#rnUndo') || el('#rnOk')) {
+      const n = profile.runNote; if (!n) return;
+      if (el('#rnUndo')) { profile.runPct = n.from; profile.adjWeek = n.prevAdj; }
+      n.seen = true; saveNow(); renderDiet(); return;
+    }
     // 월요일 조정
     if (el('#adjYes') || el('#adjNo')) {
       const adj = adjustSuggestion(); if (!adj) return;
@@ -1181,6 +1464,14 @@ nav.tabs svg{width:22px;height:22px}
       return;
     }
     if (el('#doneBtn')) { complete(); return; }
+    if (el('#restBtn')) { if (!isRest(date)) { sheetOpen = true; renderSheet(); } else $('curBox').scrollIntoView({ block: 'center' }); return; }
+    if ((b = el('[data-rest]'))) { if (b.dataset.rest === 'cancel') { sheetOpen = false; renderSheet(); } else setRest(b.dataset.rest); return; }
+    if (el('#unRest')) { unRest(); return; }
+    if (el('#runSave')) { saveRun(); return; }
+    if (el('#runMore')) { runOpen = true; runEdit = null; renderRun(); $('rKm').focus(); return; }
+    if (el('#runCancel')) { runOpen = false; runEdit = null; $('runBox').innerHTML = ''; renderRun(); return; }
+    if ((b = el('[data-runedit]'))) { runEdit = b.dataset.runedit; runOpen = false; $('runBox').innerHTML = ''; renderRun(); return; }
+    if ((b = el('[data-wv]'))) { wkView = b.dataset.wv; renderWeek(); return; }
     if ((b = el('[data-fw]'))) {                                         // 세트 칸을 누르면 그 무게·횟수를 아래 칸에 넣음
       if (b.dataset.fw !== '') $('w').value = b.dataset.fw;
       if (b.dataset.fr !== '') $('r').value = b.dataset.fr;
@@ -1190,7 +1481,7 @@ nav.tabs svg{width:22px;height:22px}
     if (el('#memoToggle')) { memoOpen = !memoOpen; $('memoBox').hidden = !memoOpen; $('memoToggle').textContent = memoOpen ? '− 메모 닫기' : '＋ 메모'; if (memoOpen) $('memo').focus(); return; }
     if ((b = el('[data-cur]'))) { setCur(b.dataset.cur); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
     if ((b = el('[data-day]'))) { rtDay = b.dataset.day; armed = null; renderRoutine(); return; }
-    for (const [attr, coll] of [['data-del', 'logs'], ['data-rdel', 'routine']]) {
+    for (const [attr, coll] of [['data-del', 'logs'], ['data-rdel', 'routine'], ['data-rundel', 'runs']]) {
       if ((b = el(`[${attr}]`))) {
         const id = b.getAttribute(attr);
         if (armed !== id) { armed = id; render(); return; }
@@ -1215,8 +1506,9 @@ nav.tabs svg{width:22px;height:22px}
     db.doc('logs/' + id).delete().then(() => render(true)).catch(() => status('되돌리지 못했어요. 기록 탭에서 삭제해 주세요.'));
     render(true);
   });
-  $('date').addEventListener('change', () => { if ($('date').value) { date = $('date').value; curName = null; render(true); } });
-  $('goToday').addEventListener('click', e => { e.preventDefault(); date = today(); $('date').value = date; curName = null; render(true); });
+  const newDay = () => { curName = null; sheetOpen = false; runOpen = false; runEdit = null; $('runBox').innerHTML = ''; render(true); };
+  $('date').addEventListener('change', () => { if ($('date').value) { date = $('date').value; newDay(); } });
+  $('goToday').addEventListener('click', e => { e.preventDefault(); date = today(); $('date').value = date; newDay(); });
   $('exOpen').addEventListener('click', () => { $('exBox').hidden = false; $('exOpen').hidden = true; $('exName').focus(); });
   $('exGo').addEventListener('click', () => {
     const n = $('exName').value.trim();
@@ -1264,7 +1556,7 @@ nav.tabs svg{width:22px;height:22px}
   // =====================================================================
   // 폰 안 저장소 (localStorage). 예전 계정 저장소와 같은 모양(collection/doc)으로 써서 나머지 코드는 그대로 둠
   // =====================================================================
-  const COLLS = ['logs', 'routine', 'foods', 'meals', 'bundles', 'weights', 'settings'];
+  const COLLS = ['logs', 'routine', 'foods', 'meals', 'bundles', 'weights', 'settings', 'runs', 'plans'];
   const LS = 'wlog:';                                                   // 저장 이름 앞에 붙는 글자
   const localDb = (() => {
     const cache = {}, subs = {};
@@ -1291,9 +1583,9 @@ nav.tabs svg{width:22px;height:22px}
     };
   })();
 
-  // 처음 여는 폰이면 기본 음식과 회사밥 묶음만 넣어 둠 (음식 데이터 버전 3: 300개, 고기는 익힌 것 기준)
-  const FOOD_VER = 3;
-  const DEFAULTS = {"foods": [{"id": "food-01", "name": "백미밥", "base": "g", "kcal": 150, "c": 33, "p": 2.7, "f": 0.3, "cat": "밥·면·빵"}, {"id": "food-017", "name": "현미밥", "base": "g", "kcal": 150, "c": 32, "p": 3, "f": 1, "cat": "밥·면·빵"}, {"id": "food-018", "name": "잡곡밥", "base": "g", "kcal": 150, "c": 32.5, "p": 3.5, "f": 0.8, "cat": "밥·면·빵"}, {"id": "food-019", "name": "흑미밥", "base": "g", "kcal": 155, "c": 34, "p": 3.3, "f": 0.8, "cat": "밥·면·빵"}, {"id": "food-020", "name": "귀리밥", "base": "g", "kcal": 160, "c": 31, "p": 4.5, "f": 1.8, "cat": "밥·면·빵"}, {"id": "food-021", "name": "곤약밥(1개 150g)", "base": "ea", "kcal": 100, "c": 22, "p": 1.5, "f": 0.3, "cat": "밥·면·빵"}, {"id": "food-022", "name": "즉석밥(1개 210g)", "base": "ea", "kcal": 315, "c": 69, "p": 5.7, "f": 0.6, "cat": "밥·면·빵"}, {"id": "food-023", "name": "현미 즉석밥(1개 210g)", "base": "ea", "kcal": 315, "c": 66, "p": 6.5, "f": 2, "cat": "밥·면·빵"}, {"id": "food-11", "name": "오트밀", "base": "g", "kcal": 380, "c": 66, "p": 13, "f": 7, "cat": "밥·면·빵"}, {"id": "food-02", "name": "고구마(찐)", "base": "g", "kcal": 140, "c": 33, "p": 1.5, "f": 0.2, "cat": "밥·면·빵"}, {"id": "food-024", "name": "감자(찐)", "base": "g", "kcal": 72, "c": 16.5, "p": 2, "f": 0.1, "cat": "밥·면·빵"}, {"id": "food-025", "name": "단호박(찐)", "base": "g", "kcal": 70, "c": 16, "p": 1.5, "f": 0.2, "cat": "밥·면·빵"}, {"id": "food-026", "name": "옥수수(찐)", "base": "g", "kcal": 140, "c": 30, "p": 4.5, "f": 1.5, "cat": "밥·면·빵"}, {"id": "food-027", "name": "식빵(1장 35g)", "base": "ea", "kcal": 95, "c": 17, "p": 3.2, "f": 1.5, "cat": "밥·면·빵"}, {"id": "food-028", "name": "통밀식빵(1장 35g)", "base": "ea", "kcal": 85, "c": 15, "p": 4, "f": 1.2, "cat": "밥·면·빵"}, {"id": "food-029", "name": "베이글(1개 100g)", "base": "ea", "kcal": 260, "c": 52, "p": 10, "f": 1.5, "cat": "밥·면·빵"}, {"id": "food-030", "name": "모닝빵(1개 30g)", "base": "ea", "kcal": 85, "c": 14, "p": 2.7, "f": 2, "cat": "밥·면·빵"}, {"id": "food-031", "name": "크로와상(1개 60g)", "base": "ea", "kcal": 250, "c": 26, "p": 5, "f": 14, "cat": "밥·면·빵"}, {"id": "food-032", "name": "바게트", "base": "g", "kcal": 270, "c": 56, "p": 9, "f": 1.5, "cat": "밥·면·빵"}, {"id": "food-033", "name": "토르티야(1장 30g)", "base": "ea", "kcal": 90, "c": 15, "p": 2.5, "f": 2, "cat": "밥·면·빵"}, {"id": "food-034", "name": "가래떡·떡볶이떡", "base": "g", "kcal": 230, "c": 52, "p": 4, "f": 0.4, "cat": "밥·면·빵"}, {"id": "food-035", "name": "백설기", "base": "g", "kcal": 235, "c": 52, "p": 4, "f": 0.5, "cat": "밥·면·빵"}, {"id": "food-036", "name": "봉지라면(1봉, 조리)", "base": "ea", "kcal": 500, "c": 77, "p": 10, "f": 16, "cat": "밥·면·빵"}, {"id": "food-037", "name": "컵라면(소컵)", "base": "ea", "kcal": 280, "c": 40, "p": 6, "f": 11, "cat": "밥·면·빵"}, {"id": "food-038", "name": "스파게티면(삶은 것)", "base": "g", "kcal": 158, "c": 31, "p": 5.8, "f": 0.9, "cat": "밥·면·빵"}, {"id": "food-039", "name": "우동면(삶은 것)", "base": "g", "kcal": 105, "c": 21.6, "p": 2.6, "f": 0.4, "cat": "밥·면·빵"}, {"id": "food-040", "name": "소면(삶은 것)", "base": "g", "kcal": 130, "c": 27, "p": 4, "f": 0.5, "cat": "밥·면·빵"}, {"id": "food-041", "name": "쌀국수면(삶은 것)", "base": "g", "kcal": 110, "c": 25, "p": 1.8, "f": 0.2, "cat": "밥·면·빵"}, {"id": "food-042", "name": "냉면사리(삶은 것)", "base": "g", "kcal": 150, "c": 33, "p": 4, "f": 0.5, "cat": "밥·면·빵"}, {"id": "food-043", "name": "메밀국수(삶은 것)", "base": "g", "kcal": 115, "c": 23, "p": 5, "f": 0.6, "cat": "밥·면·빵"}, {"id": "food-044", "name": "당면(삶은 것)", "base": "g", "kcal": 100, "c": 25, "p": 0.1, "f": 0, "cat": "밥·면·빵"}, {"id": "food-045", "name": "시리얼(콘푸레이크)", "base": "g", "kcal": 380, "c": 86, "p": 7, "f": 0.8, "cat": "밥·면·빵"}, {"id": "food-046", "name": "그래놀라", "base": "g", "kcal": 450, "c": 64, "p": 10, "f": 17, "cat": "밥·면·빵"}, {"id": "food-047", "name": "누룽지(건조)", "base": "g", "kcal": 380, "c": 84, "p": 7, "f": 1, "cat": "밥·면·빵"}, {"id": "food-048", "name": "찰밥", "base": "g", "kcal": 165, "c": 36, "p": 3, "f": 0.4, "cat": "밥·면·빵"}, {"id": "food-05", "name": "닭가슴살(익힌 것)", "base": "g", "kcal": 165, "c": 0, "p": 31, "f": 3.6, "cat": "고기"}, {"id": "food-04", "name": "닭안심(익힌 것)", "base": "g", "kcal": 155, "c": 0, "p": 31, "f": 2.5, "cat": "고기"}, {"id": "food-03", "name": "닭다리살(익힌 것, 껍질 제거)", "base": "g", "kcal": 180, "c": 0, "p": 25, "f": 8.2, "cat": "고기"}, {"id": "food-049", "name": "닭다리살(익힌 것, 껍질 포함)", "base": "g", "kcal": 230, "c": 0, "p": 23.5, "f": 15, "cat": "고기"}, {"id": "food-050", "name": "닭날개(익힌 것)", "base": "g", "kcal": 255, "c": 0, "p": 24, "f": 17, "cat": "고기"}, {"id": "food-051", "name": "훈제 닭가슴살(제품 평균)", "base": "g", "kcal": 115, "c": 2, "p": 23, "f": 1.5, "cat": "고기"}, {"id": "food-052", "name": "닭가슴살 스테이크(1팩 100g)", "base": "ea", "kcal": 130, "c": 5, "p": 21, "f": 3, "cat": "고기"}, {"id": "food-053", "name": "닭가슴살 소시지(1개 70g)", "base": "ea", "kcal": 100, "c": 5, "p": 12, "f": 3.5, "cat": "고기"}, {"id": "food-054", "name": "후라이드 치킨", "base": "g", "kcal": 290, "c": 12, "p": 20, "f": 18, "cat": "고기"}, {"id": "food-055", "name": "양념치킨", "base": "g", "kcal": 300, "c": 18, "p": 18, "f": 17, "cat": "고기"}, {"id": "food-056", "name": "훈제오리", "base": "g", "kcal": 290, "c": 2, "p": 18, "f": 23, "cat": "고기"}, {"id": "food-06", "name": "소고기 안심(익힌 것)", "base": "g", "kcal": 210, "c": 0, "p": 29, "f": 9.5, "cat": "고기"}, {"id": "food-057", "name": "소고기 등심(익힌 것)", "base": "g", "kcal": 290, "c": 0, "p": 26, "f": 20, "cat": "고기"}, {"id": "food-058", "name": "소고기 우둔·홍두깨(익힌 것)", "base": "g", "kcal": 180, "c": 0, "p": 32, "f": 5, "cat": "고기"}, {"id": "food-059", "name": "소고기 차돌박이(익힌 것)", "base": "g", "kcal": 430, "c": 0, "p": 18, "f": 40, "cat": "고기"}, {"id": "food-060", "name": "소고기 갈비살(익힌 것)", "base": "g", "kcal": 330, "c": 0, "p": 24, "f": 26, "cat": "고기"}, {"id": "food-061", "name": "소고기 다짐육(익힌 것)", "base": "g", "kcal": 250, "c": 0, "p": 26, "f": 15, "cat": "고기"}, {"id": "food-062", "name": "소불고기(양념)", "base": "g", "kcal": 190, "c": 9, "p": 16, "f": 10, "cat": "고기"}, {"id": "food-063", "name": "소고기 장조림", "base": "g", "kcal": 160, "c": 7, "p": 24, "f": 4, "cat": "고기"}, {"id": "food-064", "name": "돼지 안심(익힌 것)", "base": "g", "kcal": 145, "c": 0, "p": 27, "f": 3.5, "cat": "고기"}, {"id": "food-065", "name": "돼지 등심(익힌 것)", "base": "g", "kcal": 195, "c": 0, "p": 29, "f": 8, "cat": "고기"}, {"id": "food-066", "name": "돼지 앞다리살(익힌 것)", "base": "g", "kcal": 250, "c": 0, "p": 27, "f": 15, "cat": "고기"}, {"id": "food-067", "name": "돼지 목살(익힌 것)", "base": "g", "kcal": 290, "c": 0, "p": 24, "f": 21, "cat": "고기"}, {"id": "food-068", "name": "삼겹살(구운 것)", "base": "g", "kcal": 500, "c": 0, "p": 19, "f": 47, "cat": "고기"}, {"id": "food-069", "name": "제육볶음", "base": "g", "kcal": 210, "c": 10, "p": 14, "f": 13, "cat": "고기"}, {"id": "food-070", "name": "수육(돼지)", "base": "g", "kcal": 230, "c": 0, "p": 25, "f": 14, "cat": "고기"}, {"id": "food-071", "name": "돈가스(1장 150g)", "base": "ea", "kcal": 450, "c": 30, "p": 25, "f": 25, "cat": "고기"}, {"id": "food-072", "name": "햄(슬라이스 1장 15g)", "base": "ea", "kcal": 25, "c": 0.5, "p": 2.7, "f": 1.3, "cat": "고기"}, {"id": "food-073", "name": "스팸류(50g)", "base": "ea", "kcal": 155, "c": 1, "p": 6.5, "f": 13.5, "cat": "고기"}, {"id": "food-074", "name": "비엔나소시지", "base": "g", "kcal": 290, "c": 5, "p": 12, "f": 25, "cat": "고기"}, {"id": "food-075", "name": "베이컨(익힌 것, 1줄 10g)", "base": "ea", "kcal": 50, "c": 0.1, "p": 3.7, "f": 3.8, "cat": "고기"}, {"id": "food-076", "name": "양고기(익힌 것)", "base": "g", "kcal": 290, "c": 0, "p": 25, "f": 21, "cat": "고기"}, {"id": "food-077", "name": "연어(익힌 것)", "base": "g", "kcal": 206, "c": 0, "p": 22, "f": 12, "cat": "생선·해산물"}, {"id": "food-078", "name": "훈제연어", "base": "g", "kcal": 117, "c": 0, "p": 18, "f": 4.3, "cat": "생선·해산물"}, {"id": "food-079", "name": "연어회", "base": "g", "kcal": 208, "c": 0, "p": 20, "f": 13, "cat": "생선·해산물"}, {"id": "food-080", "name": "광어회", "base": "g", "kcal": 100, "c": 0, "p": 21, "f": 1.5, "cat": "생선·해산물"}, {"id": "food-081", "name": "고등어(구운 것)", "base": "g", "kcal": 260, "c": 0, "p": 24, "f": 18, "cat": "생선·해산물"}, {"id": "food-082", "name": "삼치(구운 것)", "base": "g", "kcal": 160, "c": 0, "p": 23, "f": 7, "cat": "생선·해산물"}, {"id": "food-083", "name": "갈치(구운 것)", "base": "g", "kcal": 190, "c": 0, "p": 21, "f": 11, "cat": "생선·해산물"}, {"id": "food-084", "name": "꽁치(구운 것)", "base": "g", "kcal": 300, "c": 0, "p": 22, "f": 23, "cat": "생선·해산물"}, {"id": "food-085", "name": "조기(구운 것)", "base": "g", "kcal": 140, "c": 0, "p": 22, "f": 5, "cat": "생선·해산물"}, {"id": "food-086", "name": "대구(익힌 것)", "base": "g", "kcal": 105, "c": 0, "p": 23, "f": 0.9, "cat": "생선·해산물"}, {"id": "food-087", "name": "동태·명태(익힌 것)", "base": "g", "kcal": 100, "c": 0, "p": 22, "f": 1, "cat": "생선·해산물"}, {"id": "food-088", "name": "장어구이(양념)", "base": "g", "kcal": 260, "c": 5, "p": 22, "f": 17, "cat": "생선·해산물"}, {"id": "food-089", "name": "참치캔(살코기, 기름 뺀 것)", "base": "g", "kcal": 130, "c": 0, "p": 26, "f": 2.5, "cat": "생선·해산물"}, {"id": "food-090", "name": "참치캔(1캔 100g, 기름 포함)", "base": "ea", "kcal": 200, "c": 0, "p": 17, "f": 14, "cat": "생선·해산물"}, {"id": "food-091", "name": "새우(익힌 것)", "base": "g", "kcal": 100, "c": 0.2, "p": 24, "f": 0.3, "cat": "생선·해산물"}, {"id": "food-092", "name": "오징어(익힌 것)", "base": "g", "kcal": 100, "c": 3, "p": 18, "f": 1.5, "cat": "생선·해산물"}, {"id": "food-093", "name": "문어(삶은 것)", "base": "g", "kcal": 160, "c": 4, "p": 30, "f": 2, "cat": "생선·해산물"}, {"id": "food-094", "name": "바지락(삶은 것)", "base": "g", "kcal": 140, "c": 5, "p": 24, "f": 2, "cat": "생선·해산물"}, {"id": "food-095", "name": "홍합(삶은 것)", "base": "g", "kcal": 170, "c": 7, "p": 24, "f": 4.5, "cat": "생선·해산물"}, {"id": "food-096", "name": "굴(생)", "base": "g", "kcal": 70, "c": 5, "p": 9, "f": 2, "cat": "생선·해산물"}, {"id": "food-097", "name": "전복(익힌 것)", "base": "g", "kcal": 120, "c": 7, "p": 20, "f": 1, "cat": "생선·해산물"}, {"id": "food-098", "name": "어묵", "base": "g", "kcal": 140, "c": 14, "p": 11, "f": 4, "cat": "생선·해산물"}, {"id": "food-099", "name": "게맛살(1개 20g)", "base": "ea", "kcal": 20, "c": 2.5, "p": 2, "f": 0.1, "cat": "생선·해산물"}, {"id": "food-07", "name": "계란", "base": "ea", "kcal": 75, "c": 0.5, "p": 6.4, "f": 5, "cat": "계란·유제품·두부"}, {"id": "food-100", "name": "계란 흰자(1개 33g)", "base": "ea", "kcal": 17, "c": 0.2, "p": 3.6, "f": 0.1, "cat": "계란·유제품·두부"}, {"id": "food-101", "name": "계란 후라이(1개, 기름 포함)", "base": "ea", "kcal": 95, "c": 0.4, "p": 6.4, "f": 7.5, "cat": "계란·유제품·두부"}, {"id": "food-102", "name": "계란 스크램블(1개 분량)", "base": "ea", "kcal": 100, "c": 1, "p": 6.5, "f": 7.5, "cat": "계란·유제품·두부"}, {"id": "food-103", "name": "메추리알(1개 10g)", "base": "ea", "kcal": 16, "c": 0.1, "p": 1.3, "f": 1.1, "cat": "계란·유제품·두부"}, {"id": "food-12", "name": "우유", "base": "g", "kcal": 65, "c": 4.8, "p": 3.2, "f": 3.6, "cat": "계란·유제품·두부"}, {"id": "food-104", "name": "우유(1팩 200ml)", "base": "ea", "kcal": 130, "c": 9.6, "p": 6.4, "f": 7.2, "cat": "계란·유제품·두부"}, {"id": "food-105", "name": "저지방우유(1팩 200ml)", "base": "ea", "kcal": 90, "c": 10, "p": 6.6, "f": 2, "cat": "계란·유제품·두부"}, {"id": "food-106", "name": "두유(1팩 190ml)", "base": "ea", "kcal": 115, "c": 10, "p": 6, "f": 5, "cat": "계란·유제품·두부"}, {"id": "food-107", "name": "플레인 요거트", "base": "g", "kcal": 62, "c": 4.7, "p": 3.5, "f": 3.3, "cat": "계란·유제품·두부"}, {"id": "food-108", "name": "그릭요거트(무가당)", "base": "g", "kcal": 95, "c": 4, "p": 9, "f": 5, "cat": "계란·유제품·두부"}, {"id": "food-109", "name": "떠먹는 요거트(1개 85g)", "base": "ea", "kcal": 85, "c": 13, "p": 3, "f": 2, "cat": "계란·유제품·두부"}, {"id": "food-110", "name": "슬라이스 치즈(1장 20g)", "base": "ea", "kcal": 60, "c": 1, "p": 3.6, "f": 4.6, "cat": "계란·유제품·두부"}, {"id": "food-111", "name": "모짜렐라 치즈", "base": "g", "kcal": 300, "c": 3, "p": 22, "f": 22, "cat": "계란·유제품·두부"}, {"id": "food-112", "name": "코티지치즈", "base": "g", "kcal": 100, "c": 3.5, "p": 11, "f": 4.5, "cat": "계란·유제품·두부"}, {"id": "food-113", "name": "버터(1큰술 10g)", "base": "ea", "kcal": 72, "c": 0, "p": 0.1, "f": 8.1, "cat": "계란·유제품·두부"}, {"id": "food-114", "name": "두부", "base": "g", "kcal": 85, "c": 2, "p": 9, "f": 5, "cat": "계란·유제품·두부"}, {"id": "food-115", "name": "연두부(1팩 125g)", "base": "ea", "kcal": 60, "c": 2, "p": 6, "f": 3, "cat": "계란·유제품·두부"}, {"id": "food-116", "name": "순두부(1봉 350g)", "base": "ea", "kcal": 168, "c": 4, "p": 17, "f": 9, "cat": "계란·유제품·두부"}, {"id": "food-117", "name": "두부부침(기름 포함)", "base": "g", "kcal": 150, "c": 3, "p": 10, "f": 11, "cat": "계란·유제품·두부"}, {"id": "food-08", "name": "그린빈", "base": "g", "kcal": 31, "c": 7, "p": 1.8, "f": 0.1, "cat": "채소"}, {"id": "food-118", "name": "브로콜리(데친 것)", "base": "g", "kcal": 35, "c": 7, "p": 2.4, "f": 0.4, "cat": "채소"}, {"id": "food-119", "name": "브로콜리(생)", "base": "g", "kcal": 34, "c": 6.6, "p": 2.8, "f": 0.4, "cat": "채소"}, {"id": "food-120", "name": "양배추", "base": "g", "kcal": 25, "c": 5.8, "p": 1.3, "f": 0.1, "cat": "채소"}, {"id": "food-121", "name": "양상추", "base": "g", "kcal": 15, "c": 2.9, "p": 1, "f": 0.2, "cat": "채소"}, {"id": "food-122", "name": "상추", "base": "g", "kcal": 15, "c": 3, "p": 1.2, "f": 0.2, "cat": "채소"}, {"id": "food-123", "name": "깻잎", "base": "g", "kcal": 40, "c": 7, "p": 3.9, "f": 0.4, "cat": "채소"}, {"id": "food-124", "name": "시금치(데친 것)", "base": "g", "kcal": 23, "c": 3.8, "p": 3, "f": 0.3, "cat": "채소"}, {"id": "food-125", "name": "오이", "base": "g", "kcal": 15, "c": 3.6, "p": 0.7, "f": 0.1, "cat": "채소"}, {"id": "food-126", "name": "토마토", "base": "g", "kcal": 18, "c": 3.9, "p": 0.9, "f": 0.2, "cat": "채소"}, {"id": "food-127", "name": "방울토마토", "base": "g", "kcal": 20, "c": 4.2, "p": 1, "f": 0.2, "cat": "채소"}, {"id": "food-128", "name": "당근", "base": "g", "kcal": 41, "c": 9.6, "p": 0.9, "f": 0.2, "cat": "채소"}, {"id": "food-129", "name": "양파", "base": "g", "kcal": 40, "c": 9.3, "p": 1.1, "f": 0.1, "cat": "채소"}, {"id": "food-130", "name": "대파", "base": "g", "kcal": 30, "c": 7, "p": 1.5, "f": 0.3, "cat": "채소"}, {"id": "food-131", "name": "마늘", "base": "g", "kcal": 140, "c": 30, "p": 6.4, "f": 0.5, "cat": "채소"}, {"id": "food-132", "name": "풋고추", "base": "g", "kcal": 25, "c": 5.5, "p": 1.5, "f": 0.3, "cat": "채소"}, {"id": "food-133", "name": "부추", "base": "g", "kcal": 25, "c": 4, "p": 2.5, "f": 0.5, "cat": "채소"}, {"id": "food-134", "name": "느타리버섯", "base": "g", "kcal": 30, "c": 5, "p": 3, "f": 0.4, "cat": "채소"}, {"id": "food-135", "name": "양송이버섯", "base": "g", "kcal": 22, "c": 3.3, "p": 3.1, "f": 0.3, "cat": "채소"}, {"id": "food-136", "name": "새송이버섯", "base": "g", "kcal": 35, "c": 7, "p": 3, "f": 0.3, "cat": "채소"}, {"id": "food-137", "name": "팽이버섯", "base": "g", "kcal": 37, "c": 7.8, "p": 2.7, "f": 0.3, "cat": "채소"}, {"id": "food-138", "name": "애호박", "base": "g", "kcal": 20, "c": 4, "p": 1.2, "f": 0.3, "cat": "채소"}, {"id": "food-139", "name": "가지", "base": "g", "kcal": 25, "c": 6, "p": 1, "f": 0.2, "cat": "채소"}, {"id": "food-140", "name": "파프리카", "base": "g", "kcal": 30, "c": 6.5, "p": 1, "f": 0.3, "cat": "채소"}, {"id": "food-141", "name": "피망", "base": "g", "kcal": 20, "c": 4.6, "p": 0.9, "f": 0.2, "cat": "채소"}, {"id": "food-142", "name": "콩나물", "base": "g", "kcal": 30, "c": 3.5, "p": 3.5, "f": 1, "cat": "채소"}, {"id": "food-143", "name": "숙주", "base": "g", "kcal": 15, "c": 3, "p": 1.8, "f": 0.1, "cat": "채소"}, {"id": "food-144", "name": "아스파라거스", "base": "g", "kcal": 20, "c": 3.9, "p": 2.2, "f": 0.1, "cat": "채소"}, {"id": "food-145", "name": "샐러드 채소(믹스)", "base": "g", "kcal": 20, "c": 3.5, "p": 1.5, "f": 0.2, "cat": "채소"}, {"id": "food-146", "name": "배추김치", "base": "g", "kcal": 25, "c": 4.5, "p": 1.8, "f": 0.5, "cat": "채소"}, {"id": "food-147", "name": "깍두기", "base": "g", "kcal": 30, "c": 6, "p": 1.5, "f": 0.3, "cat": "채소"}, {"id": "food-148", "name": "단무지", "base": "g", "kcal": 25, "c": 6, "p": 0.3, "f": 0.1, "cat": "채소"}, {"id": "food-149", "name": "조미김(1봉 5g)", "base": "ea", "kcal": 30, "c": 1, "p": 1.7, "f": 2.2, "cat": "채소"}, {"id": "food-150", "name": "미역(불린 것)", "base": "g", "kcal": 15, "c": 3, "p": 1.2, "f": 0.2, "cat": "채소"}, {"id": "food-151", "name": "옥수수콘(캔)", "base": "g", "kcal": 80, "c": 17, "p": 2.5, "f": 1, "cat": "채소"}, {"id": "food-10", "name": "바나나", "base": "ea", "kcal": 105, "c": 27, "p": 1.3, "f": 0.4, "cat": "과일"}, {"id": "food-152", "name": "사과(1개)", "base": "ea", "kcal": 125, "c": 33, "p": 0.5, "f": 0.3, "cat": "과일"}, {"id": "food-153", "name": "배(1/4개)", "base": "ea", "kcal": 75, "c": 19, "p": 0.4, "f": 0.2, "cat": "과일"}, {"id": "food-154", "name": "귤(1개)", "base": "ea", "kcal": 35, "c": 9, "p": 0.6, "f": 0.1, "cat": "과일"}, {"id": "food-155", "name": "오렌지(1개)", "base": "ea", "kcal": 75, "c": 18, "p": 1.4, "f": 0.2, "cat": "과일"}, {"id": "food-156", "name": "딸기", "base": "g", "kcal": 35, "c": 8, "p": 0.8, "f": 0.3, "cat": "과일"}, {"id": "food-157", "name": "블루베리", "base": "g", "kcal": 57, "c": 14.5, "p": 0.7, "f": 0.3, "cat": "과일"}, {"id": "food-158", "name": "포도", "base": "g", "kcal": 65, "c": 17, "p": 0.6, "f": 0.2, "cat": "과일"}, {"id": "food-159", "name": "샤인머스캣", "base": "g", "kcal": 70, "c": 18, "p": 0.6, "f": 0.2, "cat": "과일"}, {"id": "food-160", "name": "수박", "base": "g", "kcal": 30, "c": 7.5, "p": 0.6, "f": 0.2, "cat": "과일"}, {"id": "food-161", "name": "참외", "base": "g", "kcal": 35, "c": 8.5, "p": 0.8, "f": 0.1, "cat": "과일"}, {"id": "food-162", "name": "키위(1개)", "base": "ea", "kcal": 55, "c": 13, "p": 1, "f": 0.5, "cat": "과일"}, {"id": "food-163", "name": "골드키위(1개)", "base": "ea", "kcal": 60, "c": 14, "p": 1, "f": 0.3, "cat": "과일"}, {"id": "food-164", "name": "복숭아", "base": "g", "kcal": 40, "c": 10, "p": 0.8, "f": 0.2, "cat": "과일"}, {"id": "food-165", "name": "파인애플", "base": "g", "kcal": 50, "c": 13, "p": 0.5, "f": 0.1, "cat": "과일"}, {"id": "food-166", "name": "망고", "base": "g", "kcal": 60, "c": 15, "p": 0.8, "f": 0.4, "cat": "과일"}, {"id": "food-167", "name": "자몽(1/2개)", "base": "ea", "kcal": 50, "c": 12, "p": 1, "f": 0.2, "cat": "과일"}, {"id": "food-168", "name": "아보카도(1/2개 70g)", "base": "ea", "kcal": 112, "c": 6, "p": 1.4, "f": 10.3, "cat": "과일"}, {"id": "food-169", "name": "감(1개)", "base": "ea", "kcal": 90, "c": 23, "p": 0.7, "f": 0.2, "cat": "과일"}, {"id": "food-170", "name": "체리", "base": "g", "kcal": 63, "c": 16, "p": 1, "f": 0.2, "cat": "과일"}, {"id": "food-171", "name": "건포도(30g)", "base": "ea", "kcal": 90, "c": 23, "p": 0.9, "f": 0.1, "cat": "과일"}, {"id": "food-172", "name": "아몬드(1줌 20g)", "base": "ea", "kcal": 120, "c": 4, "p": 4.3, "f": 10, "cat": "간식·음료"}, {"id": "food-173", "name": "호두(1줌 15g)", "base": "ea", "kcal": 98, "c": 2, "p": 2.3, "f": 9.8, "cat": "간식·음료"}, {"id": "food-174", "name": "땅콩(1줌 20g)", "base": "ea", "kcal": 115, "c": 3.2, "p": 5.2, "f": 9.8, "cat": "간식·음료"}, {"id": "food-175", "name": "캐슈넛(20g)", "base": "ea", "kcal": 115, "c": 6, "p": 3.6, "f": 9, "cat": "간식·음료"}, {"id": "food-176", "name": "믹스넛(1봉 25g)", "base": "ea", "kcal": 150, "c": 5, "p": 4.5, "f": 13, "cat": "간식·음료"}, {"id": "food-177", "name": "땅콩버터(1큰술 16g)", "base": "ea", "kcal": 95, "c": 3, "p": 4, "f": 8, "cat": "간식·음료"}, {"id": "food-178", "name": "밀크초콜릿(1조각 10g)", "base": "ea", "kcal": 55, "c": 6, "p": 0.7, "f": 3.2, "cat": "간식·음료"}, {"id": "food-179", "name": "다크초콜릿(1조각 10g)", "base": "ea", "kcal": 58, "c": 4.5, "p": 0.8, "f": 4.2, "cat": "간식·음료"}, {"id": "food-180", "name": "감자칩(1봉 60g)", "base": "ea", "kcal": 330, "c": 32, "p": 3.5, "f": 21, "cat": "간식·음료"}, {"id": "food-181", "name": "스낵과자(1봉 60g)", "base": "ea", "kcal": 310, "c": 40, "p": 3, "f": 15, "cat": "간식·음료"}, {"id": "food-182", "name": "쿠키(1개 15g)", "base": "ea", "kcal": 75, "c": 10, "p": 0.9, "f": 3.6, "cat": "간식·음료"}, {"id": "food-183", "name": "초코파이류(1개 35g)", "base": "ea", "kcal": 150, "c": 21, "p": 1.5, "f": 6.5, "cat": "간식·음료"}, {"id": "food-184", "name": "아이스크림 바(1개)", "base": "ea", "kcal": 120, "c": 16, "p": 1.5, "f": 6, "cat": "간식·음료"}, {"id": "food-185", "name": "소보로빵(1개 80g)", "base": "ea", "kcal": 300, "c": 42, "p": 6, "f": 12, "cat": "간식·음료"}, {"id": "food-186", "name": "단팥빵(1개 90g)", "base": "ea", "kcal": 280, "c": 52, "p": 7, "f": 5, "cat": "간식·음료"}, {"id": "food-187", "name": "조각케이크(1조각 100g)", "base": "ea", "kcal": 330, "c": 42, "p": 4, "f": 16, "cat": "간식·음료"}, {"id": "food-188", "name": "도넛(1개 60g)", "base": "ea", "kcal": 250, "c": 30, "p": 3, "f": 13, "cat": "간식·음료"}, {"id": "food-189", "name": "인절미", "base": "g", "kcal": 220, "c": 45, "p": 5, "f": 2, "cat": "간식·음료"}, {"id": "food-190", "name": "육포(30g)", "base": "ea", "kcal": 90, "c": 6, "p": 14, "f": 1, "cat": "간식·음료"}, {"id": "food-191", "name": "닭가슴살 육포(30g)", "base": "ea", "kcal": 100, "c": 4, "p": 18, "f": 1, "cat": "간식·음료"}, {"id": "food-192", "name": "고구마 말랭이(50g)", "base": "ea", "kcal": 150, "c": 35, "p": 1.5, "f": 0.3, "cat": "간식·음료"}, {"id": "food-193", "name": "팝콘(1봉 30g)", "base": "ea", "kcal": 150, "c": 17, "p": 2.5, "f": 8, "cat": "간식·음료"}, {"id": "food-194", "name": "에너지바(1개 40g)", "base": "ea", "kcal": 180, "c": 22, "p": 5, "f": 8, "cat": "간식·음료"}, {"id": "food-195", "name": "그래놀라바(1개 35g)", "base": "ea", "kcal": 150, "c": 22, "p": 3, "f": 6, "cat": "간식·음료"}, {"id": "food-196", "name": "아메리카노(1잔)", "base": "ea", "kcal": 10, "c": 1.5, "p": 0.5, "f": 0, "cat": "간식·음료"}, {"id": "food-197", "name": "카페라떼(1잔)", "base": "ea", "kcal": 180, "c": 14, "p": 9, "f": 9, "cat": "간식·음료"}, {"id": "food-198", "name": "바닐라라떼(1잔)", "base": "ea", "kcal": 250, "c": 33, "p": 8, "f": 8, "cat": "간식·음료"}, {"id": "food-199", "name": "콜라(1캔 355ml)", "base": "ea", "kcal": 150, "c": 38, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-200", "name": "제로 탄산음료(1캔)", "base": "ea", "kcal": 0, "c": 0, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-201", "name": "사이다(1캔 355ml)", "base": "ea", "kcal": 145, "c": 36, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-202", "name": "오렌지주스(1컵 200ml)", "base": "ea", "kcal": 90, "c": 21, "p": 1.4, "f": 0.2, "cat": "간식·음료"}, {"id": "food-203", "name": "스포츠음료(500ml)", "base": "ea", "kcal": 125, "c": 31, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-204", "name": "맥주(1캔 500ml)", "base": "ea", "kcal": 215, "c": 16, "p": 1.5, "f": 0, "cat": "간식·음료"}, {"id": "food-205", "name": "소주(1병 360ml)", "base": "ea", "kcal": 400, "c": 0, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-206", "name": "막걸리(1병 750ml)", "base": "ea", "kcal": 350, "c": 20, "p": 1.5, "f": 0, "cat": "간식·음료"}, {"id": "food-207", "name": "와인(1잔 150ml)", "base": "ea", "kcal": 125, "c": 4, "p": 0.1, "f": 0, "cat": "간식·음료"}, {"id": "food-208", "name": "꿀(1큰술 20g)", "base": "ea", "kcal": 60, "c": 16, "p": 0.1, "f": 0, "cat": "간식·음료"}, {"id": "food-209", "name": "설탕(1큰술 12g)", "base": "ea", "kcal": 46, "c": 12, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-13", "name": "NS 포대유청", "base": "g", "kcal": 387, "c": 16.3, "p": 71.7, "f": 3.8, "cat": "보충제"}, {"id": "food-14", "name": "크런틴", "base": "ea", "kcal": 180, "c": 20.4, "p": 21, "f": 4.2, "cat": "보충제"}, {"id": "food-210", "name": "유청 단백질(1스쿱 30g, 평균)", "base": "ea", "kcal": 120, "c": 3, "p": 24, "f": 1.5, "cat": "보충제"}, {"id": "food-211", "name": "분리유청 WPI(1스쿱 30g)", "base": "ea", "kcal": 110, "c": 1, "p": 26, "f": 0.5, "cat": "보충제"}, {"id": "food-212", "name": "카제인(1스쿱 33g)", "base": "ea", "kcal": 120, "c": 3, "p": 24, "f": 1, "cat": "보충제"}, {"id": "food-213", "name": "식물성 단백질(1스쿱 30g)", "base": "ea", "kcal": 115, "c": 3, "p": 21, "f": 2, "cat": "보충제"}, {"id": "food-214", "name": "프로틴바(1개 60g, 평균)", "base": "ea", "kcal": 210, "c": 22, "p": 20, "f": 7, "cat": "보충제"}, {"id": "food-215", "name": "프로틴 음료(1팩 250ml, 평균)", "base": "ea", "kcal": 150, "c": 10, "p": 20, "f": 3, "cat": "보충제"}, {"id": "food-216", "name": "게이너(1서빙 100g)", "base": "ea", "kcal": 380, "c": 65, "p": 25, "f": 3, "cat": "보충제"}, {"id": "food-217", "name": "크레아틴(5g)", "base": "ea", "kcal": 0, "c": 0, "p": 0, "f": 0, "cat": "보충제"}, {"id": "food-218", "name": "BCAA·EAA(1서빙)", "base": "ea", "kcal": 0, "c": 0, "p": 0, "f": 0, "cat": "보충제"}, {"id": "food-219", "name": "삼각김밥(참치마요)", "base": "ea", "kcal": 220, "c": 38, "p": 5.5, "f": 5, "cat": "편의점"}, {"id": "food-220", "name": "삼각김밥(비빔·불고기)", "base": "ea", "kcal": 200, "c": 38, "p": 4.5, "f": 3, "cat": "편의점"}, {"id": "food-221", "name": "편의점 김밥(1줄)", "base": "ea", "kcal": 400, "c": 65, "p": 11, "f": 10, "cat": "편의점"}, {"id": "food-222", "name": "편의점 도시락(평균)", "base": "ea", "kcal": 750, "c": 105, "p": 25, "f": 25, "cat": "편의점"}, {"id": "food-223", "name": "햄치즈 샌드위치", "base": "ea", "kcal": 330, "c": 34, "p": 14, "f": 15, "cat": "편의점"}, {"id": "food-224", "name": "에그샐러드 샌드위치", "base": "ea", "kcal": 360, "c": 32, "p": 12, "f": 20, "cat": "편의점"}, {"id": "food-225", "name": "컵밥(1개)", "base": "ea", "kcal": 500, "c": 80, "p": 12, "f": 14, "cat": "편의점"}, {"id": "food-226", "name": "닭가슴살 샐러드(1팩)", "base": "ea", "kcal": 170, "c": 10, "p": 18, "f": 6, "cat": "편의점"}, {"id": "food-227", "name": "샐러드(드레싱 제외)", "base": "ea", "kcal": 60, "c": 9, "p": 3, "f": 1.5, "cat": "편의점"}, {"id": "food-228", "name": "구운란·훈제란(1개)", "base": "ea", "kcal": 75, "c": 0.5, "p": 6.4, "f": 5, "cat": "편의점"}, {"id": "food-229", "name": "바나나우유(1개 240ml)", "base": "ea", "kcal": 210, "c": 31, "p": 7, "f": 6.5, "cat": "편의점"}, {"id": "food-230", "name": "초코우유(1팩 200ml)", "base": "ea", "kcal": 170, "c": 26, "p": 6, "f": 4.5, "cat": "편의점"}, {"id": "food-231", "name": "컵라면(큰컵)", "base": "ea", "kcal": 500, "c": 75, "p": 10, "f": 18, "cat": "편의점"}, {"id": "food-232", "name": "핫바(1개 70g)", "base": "ea", "kcal": 120, "c": 10, "p": 7, "f": 6, "cat": "편의점"}, {"id": "food-233", "name": "크림빵(1개)", "base": "ea", "kcal": 280, "c": 38, "p": 6, "f": 11, "cat": "편의점"}, {"id": "food-234", "name": "컵떡볶이(1개)", "base": "ea", "kcal": 400, "c": 80, "p": 8, "f": 5, "cat": "편의점"}, {"id": "food-235", "name": "군고구마(1개 200g)", "base": "ea", "kcal": 280, "c": 66, "p": 3, "f": 0.4, "cat": "편의점"}, {"id": "food-236", "name": "핫도그(1개)", "base": "ea", "kcal": 290, "c": 30, "p": 8, "f": 15, "cat": "편의점"}, {"id": "food-237", "name": "냉동 닭가슴살 볶음밥(1봉 200g)", "base": "ea", "kcal": 300, "c": 45, "p": 18, "f": 6, "cat": "편의점"}, {"id": "food-15", "name": "고기 반찬(회사밥 평균)", "base": "g", "kcal": 200, "c": 7, "p": 17, "f": 12, "cat": "외식"}, {"id": "food-16", "name": "밑반찬·국(회사밥 1인분)", "base": "ea", "kcal": 250, "c": 27, "p": 8, "f": 12, "cat": "외식"}, {"id": "food-238", "name": "김치찌개(1인분)", "base": "ea", "kcal": 250, "c": 10, "p": 17, "f": 16, "cat": "외식"}, {"id": "food-239", "name": "된장찌개(1인분)", "base": "ea", "kcal": 150, "c": 11, "p": 11, "f": 7, "cat": "외식"}, {"id": "food-240", "name": "순두부찌개(1인분)", "base": "ea", "kcal": 250, "c": 9, "p": 15, "f": 17, "cat": "외식"}, {"id": "food-241", "name": "부대찌개(1인분)", "base": "ea", "kcal": 500, "c": 30, "p": 25, "f": 30, "cat": "외식"}, {"id": "food-242", "name": "갈비탕(1인분)", "base": "ea", "kcal": 380, "c": 8, "p": 35, "f": 22, "cat": "외식"}, {"id": "food-243", "name": "설렁탕(밥 제외)", "base": "ea", "kcal": 230, "c": 5, "p": 22, "f": 12, "cat": "외식"}, {"id": "food-244", "name": "삼계탕(1인분)", "base": "ea", "kcal": 900, "c": 35, "p": 85, "f": 45, "cat": "외식"}, {"id": "food-245", "name": "육개장(1인분)", "base": "ea", "kcal": 260, "c": 12, "p": 22, "f": 13, "cat": "외식"}, {"id": "food-246", "name": "비빔밥(1인분)", "base": "ea", "kcal": 600, "c": 95, "p": 20, "f": 16, "cat": "외식"}, {"id": "food-247", "name": "돌솥비빔밥(1인분)", "base": "ea", "kcal": 650, "c": 100, "p": 20, "f": 18, "cat": "외식"}, {"id": "food-248", "name": "김밥(1줄)", "base": "ea", "kcal": 480, "c": 75, "p": 14, "f": 13, "cat": "외식"}, {"id": "food-249", "name": "참치김밥(1줄)", "base": "ea", "kcal": 520, "c": 70, "p": 18, "f": 18, "cat": "외식"}, {"id": "food-250", "name": "떡볶이(1인분)", "base": "ea", "kcal": 450, "c": 90, "p": 10, "f": 5, "cat": "외식"}, {"id": "food-251", "name": "라볶이(1인분)", "base": "ea", "kcal": 600, "c": 105, "p": 14, "f": 12, "cat": "외식"}, {"id": "food-252", "name": "순대(1인분 150g)", "base": "ea", "kcal": 285, "c": 40, "p": 10, "f": 9, "cat": "외식"}, {"id": "food-253", "name": "튀김(1개)", "base": "ea", "kcal": 100, "c": 10, "p": 2, "f": 6, "cat": "외식"}, {"id": "food-254", "name": "짜장면", "base": "ea", "kcal": 800, "c": 120, "p": 22, "f": 25, "cat": "외식"}, {"id": "food-255", "name": "짬뽕", "base": "ea", "kcal": 700, "c": 100, "p": 30, "f": 20, "cat": "외식"}, {"id": "food-256", "name": "볶음밥", "base": "ea", "kcal": 700, "c": 100, "p": 18, "f": 25, "cat": "외식"}, {"id": "food-257", "name": "김치볶음밥", "base": "ea", "kcal": 650, "c": 95, "p": 16, "f": 22, "cat": "외식"}, {"id": "food-258", "name": "탕수육(1인분 200g)", "base": "ea", "kcal": 520, "c": 55, "p": 20, "f": 24, "cat": "외식"}, {"id": "food-259", "name": "물냉면", "base": "ea", "kcal": 500, "c": 95, "p": 16, "f": 5, "cat": "외식"}, {"id": "food-260", "name": "비빔냉면", "base": "ea", "kcal": 600, "c": 115, "p": 15, "f": 9, "cat": "외식"}, {"id": "food-261", "name": "칼국수", "base": "ea", "kcal": 550, "c": 95, "p": 20, "f": 9, "cat": "외식"}, {"id": "food-262", "name": "잔치국수", "base": "ea", "kcal": 450, "c": 85, "p": 15, "f": 5, "cat": "외식"}, {"id": "food-263", "name": "우동", "base": "ea", "kcal": 400, "c": 75, "p": 13, "f": 5, "cat": "외식"}, {"id": "food-264", "name": "쫄면", "base": "ea", "kcal": 550, "c": 110, "p": 12, "f": 6, "cat": "외식"}, {"id": "food-265", "name": "떡국", "base": "ea", "kcal": 600, "c": 105, "p": 18, "f": 12, "cat": "외식"}, {"id": "food-266", "name": "만두(1개 30g)", "base": "ea", "kcal": 60, "c": 7, "p": 3, "f": 2.5, "cat": "외식"}, {"id": "food-267", "name": "돈가스 정식", "base": "ea", "kcal": 900, "c": 100, "p": 35, "f": 40, "cat": "외식"}, {"id": "food-268", "name": "제육덮밥", "base": "ea", "kcal": 750, "c": 110, "p": 28, "f": 20, "cat": "외식"}, {"id": "food-269", "name": "오므라이스", "base": "ea", "kcal": 700, "c": 100, "p": 20, "f": 24, "cat": "외식"}, {"id": "food-270", "name": "카레라이스", "base": "ea", "kcal": 650, "c": 110, "p": 16, "f": 16, "cat": "외식"}, {"id": "food-271", "name": "불고기덮밥", "base": "ea", "kcal": 700, "c": 110, "p": 28, "f": 15, "cat": "외식"}, {"id": "food-272", "name": "치킨마요덮밥", "base": "ea", "kcal": 750, "c": 110, "p": 25, "f": 24, "cat": "외식"}, {"id": "food-273", "name": "쌀국수(1그릇)", "base": "ea", "kcal": 450, "c": 70, "p": 25, "f": 7, "cat": "외식"}, {"id": "food-274", "name": "초밥(1개)", "base": "ea", "kcal": 50, "c": 8, "p": 2.5, "f": 0.8, "cat": "외식"}, {"id": "food-275", "name": "피자(1조각)", "base": "ea", "kcal": 300, "c": 32, "p": 13, "f": 13, "cat": "외식"}, {"id": "food-276", "name": "햄버거(기본)", "base": "ea", "kcal": 350, "c": 36, "p": 16, "f": 15, "cat": "외식"}, {"id": "food-277", "name": "불고기버거", "base": "ea", "kcal": 400, "c": 42, "p": 15, "f": 18, "cat": "외식"}, {"id": "food-278", "name": "치킨버거", "base": "ea", "kcal": 450, "c": 45, "p": 20, "f": 20, "cat": "외식"}, {"id": "food-279", "name": "감자튀김(M)", "base": "ea", "kcal": 330, "c": 42, "p": 4, "f": 16, "cat": "외식"}, {"id": "food-280", "name": "토마토 파스타", "base": "ea", "kcal": 600, "c": 90, "p": 20, "f": 16, "cat": "외식"}, {"id": "food-281", "name": "크림 파스타", "base": "ea", "kcal": 800, "c": 80, "p": 20, "f": 45, "cat": "외식"}, {"id": "food-282", "name": "마라탕(1인분)", "base": "ea", "kcal": 750, "c": 50, "p": 30, "f": 48, "cat": "외식"}, {"id": "food-283", "name": "닭갈비(1인분 300g)", "base": "ea", "kcal": 450, "c": 25, "p": 40, "f": 20, "cat": "외식"}, {"id": "food-284", "name": "보쌈(1인분 200g)", "base": "ea", "kcal": 500, "c": 5, "p": 40, "f": 35, "cat": "외식"}, {"id": "food-285", "name": "족발(1인분 200g)", "base": "ea", "kcal": 500, "c": 1, "p": 50, "f": 30, "cat": "외식"}, {"id": "food-286", "name": "곱창(1인분 200g)", "base": "ea", "kcal": 600, "c": 5, "p": 30, "f": 50, "cat": "외식"}, {"id": "food-287", "name": "샤브샤브(1인분)", "base": "ea", "kcal": 450, "c": 25, "p": 35, "f": 22, "cat": "외식"}, {"id": "food-288", "name": "닭볶음탕(1인분)", "base": "ea", "kcal": 400, "c": 20, "p": 35, "f": 20, "cat": "외식"}, {"id": "food-289", "name": "찜닭(1인분)", "base": "ea", "kcal": 600, "c": 60, "p": 40, "f": 20, "cat": "외식"}, {"id": "food-09", "name": "올리브유(1큰술 12g)", "base": "ea", "kcal": 106, "c": 0, "p": 0, "f": 12, "cat": "양념·기름"}, {"id": "food-290", "name": "식용유(1큰술 12g)", "base": "ea", "kcal": 106, "c": 0, "p": 0, "f": 12, "cat": "양념·기름"}, {"id": "food-291", "name": "참기름(1작은술 5g)", "base": "ea", "kcal": 44, "c": 0, "p": 0, "f": 5, "cat": "양념·기름"}, {"id": "food-292", "name": "마요네즈(1큰술 13g)", "base": "ea", "kcal": 90, "c": 0.3, "p": 0.2, "f": 10, "cat": "양념·기름"}, {"id": "food-293", "name": "케첩(1큰술 15g)", "base": "ea", "kcal": 17, "c": 4, "p": 0.2, "f": 0, "cat": "양념·기름"}, {"id": "food-294", "name": "고추장(1큰술 18g)", "base": "ea", "kcal": 40, "c": 8, "p": 1, "f": 0.5, "cat": "양념·기름"}, {"id": "food-295", "name": "쌈장(1큰술 18g)", "base": "ea", "kcal": 35, "c": 5, "p": 1.5, "f": 1, "cat": "양념·기름"}, {"id": "food-296", "name": "간장(1큰술 15g)", "base": "ea", "kcal": 8, "c": 1, "p": 1, "f": 0, "cat": "양념·기름"}, {"id": "food-297", "name": "스리라차(1작은술)", "base": "ea", "kcal": 5, "c": 1, "p": 0, "f": 0, "cat": "양념·기름"}, {"id": "food-298", "name": "오리엔탈 드레싱(1큰술 15g)", "base": "ea", "kcal": 40, "c": 3, "p": 0.3, "f": 3, "cat": "양념·기름"}, {"id": "food-299", "name": "발사믹 식초(1큰술)", "base": "ea", "kcal": 15, "c": 3, "p": 0, "f": 0, "cat": "양념·기름"}, {"id": "food-300", "name": "알룰로스·스테비아(1큰술)", "base": "ea", "kcal": 0, "c": 0, "p": 0, "f": 0, "cat": "양념·기름"}], "bundles": [{"id": "bundle-01", "name": "회사밥", "items": [{"name": "백미밥", "amount": 200}, {"name": "고기 반찬(회사밥 평균)", "amount": 100}, {"name": "밑반찬·국(회사밥 1인분)", "amount": 1}]}]};
+  // 처음 여는 폰이면 기본 음식과 회사밥 묶음만 넣어 둠 (음식 데이터 버전 4: 300개 + 미트리·닥터유, 고기는 익힌 것 기준)
+  const FOOD_VER = 4;
+  const DEFAULTS = {"foods": [{"id": "food-01", "name": "백미밥", "base": "g", "kcal": 150, "c": 33, "p": 2.7, "f": 0.3, "cat": "밥·면·빵"}, {"id": "food-017", "name": "현미밥", "base": "g", "kcal": 150, "c": 32, "p": 3, "f": 1, "cat": "밥·면·빵"}, {"id": "food-018", "name": "잡곡밥", "base": "g", "kcal": 150, "c": 32.5, "p": 3.5, "f": 0.8, "cat": "밥·면·빵"}, {"id": "food-019", "name": "흑미밥", "base": "g", "kcal": 155, "c": 34, "p": 3.3, "f": 0.8, "cat": "밥·면·빵"}, {"id": "food-020", "name": "귀리밥", "base": "g", "kcal": 160, "c": 31, "p": 4.5, "f": 1.8, "cat": "밥·면·빵"}, {"id": "food-021", "name": "곤약밥(1개 150g)", "base": "ea", "kcal": 100, "c": 22, "p": 1.5, "f": 0.3, "cat": "밥·면·빵"}, {"id": "food-022", "name": "즉석밥(1개 210g)", "base": "ea", "kcal": 315, "c": 69, "p": 5.7, "f": 0.6, "cat": "밥·면·빵"}, {"id": "food-023", "name": "현미 즉석밥(1개 210g)", "base": "ea", "kcal": 315, "c": 66, "p": 6.5, "f": 2, "cat": "밥·면·빵"}, {"id": "food-11", "name": "오트밀", "base": "g", "kcal": 380, "c": 66, "p": 13, "f": 7, "cat": "밥·면·빵"}, {"id": "food-02", "name": "고구마(찐)", "base": "g", "kcal": 140, "c": 33, "p": 1.5, "f": 0.2, "cat": "밥·면·빵"}, {"id": "food-024", "name": "감자(찐)", "base": "g", "kcal": 72, "c": 16.5, "p": 2, "f": 0.1, "cat": "밥·면·빵"}, {"id": "food-025", "name": "단호박(찐)", "base": "g", "kcal": 70, "c": 16, "p": 1.5, "f": 0.2, "cat": "밥·면·빵"}, {"id": "food-026", "name": "옥수수(찐)", "base": "g", "kcal": 140, "c": 30, "p": 4.5, "f": 1.5, "cat": "밥·면·빵"}, {"id": "food-027", "name": "식빵(1장 35g)", "base": "ea", "kcal": 95, "c": 17, "p": 3.2, "f": 1.5, "cat": "밥·면·빵"}, {"id": "food-028", "name": "통밀식빵(1장 35g)", "base": "ea", "kcal": 85, "c": 15, "p": 4, "f": 1.2, "cat": "밥·면·빵"}, {"id": "food-029", "name": "베이글(1개 100g)", "base": "ea", "kcal": 260, "c": 52, "p": 10, "f": 1.5, "cat": "밥·면·빵"}, {"id": "food-030", "name": "모닝빵(1개 30g)", "base": "ea", "kcal": 85, "c": 14, "p": 2.7, "f": 2, "cat": "밥·면·빵"}, {"id": "food-031", "name": "크로와상(1개 60g)", "base": "ea", "kcal": 250, "c": 26, "p": 5, "f": 14, "cat": "밥·면·빵"}, {"id": "food-032", "name": "바게트", "base": "g", "kcal": 270, "c": 56, "p": 9, "f": 1.5, "cat": "밥·면·빵"}, {"id": "food-033", "name": "토르티야(1장 30g)", "base": "ea", "kcal": 90, "c": 15, "p": 2.5, "f": 2, "cat": "밥·면·빵"}, {"id": "food-034", "name": "가래떡·떡볶이떡", "base": "g", "kcal": 230, "c": 52, "p": 4, "f": 0.4, "cat": "밥·면·빵"}, {"id": "food-035", "name": "백설기", "base": "g", "kcal": 235, "c": 52, "p": 4, "f": 0.5, "cat": "밥·면·빵"}, {"id": "food-036", "name": "봉지라면(1봉, 조리)", "base": "ea", "kcal": 500, "c": 77, "p": 10, "f": 16, "cat": "밥·면·빵"}, {"id": "food-037", "name": "컵라면(소컵)", "base": "ea", "kcal": 280, "c": 40, "p": 6, "f": 11, "cat": "밥·면·빵"}, {"id": "food-038", "name": "스파게티면(삶은 것)", "base": "g", "kcal": 158, "c": 31, "p": 5.8, "f": 0.9, "cat": "밥·면·빵"}, {"id": "food-039", "name": "우동면(삶은 것)", "base": "g", "kcal": 105, "c": 21.6, "p": 2.6, "f": 0.4, "cat": "밥·면·빵"}, {"id": "food-040", "name": "소면(삶은 것)", "base": "g", "kcal": 130, "c": 27, "p": 4, "f": 0.5, "cat": "밥·면·빵"}, {"id": "food-041", "name": "쌀국수면(삶은 것)", "base": "g", "kcal": 110, "c": 25, "p": 1.8, "f": 0.2, "cat": "밥·면·빵"}, {"id": "food-042", "name": "냉면사리(삶은 것)", "base": "g", "kcal": 150, "c": 33, "p": 4, "f": 0.5, "cat": "밥·면·빵"}, {"id": "food-043", "name": "메밀국수(삶은 것)", "base": "g", "kcal": 115, "c": 23, "p": 5, "f": 0.6, "cat": "밥·면·빵"}, {"id": "food-044", "name": "당면(삶은 것)", "base": "g", "kcal": 100, "c": 25, "p": 0.1, "f": 0, "cat": "밥·면·빵"}, {"id": "food-045", "name": "시리얼(콘푸레이크)", "base": "g", "kcal": 380, "c": 86, "p": 7, "f": 0.8, "cat": "밥·면·빵"}, {"id": "food-046", "name": "그래놀라", "base": "g", "kcal": 450, "c": 64, "p": 10, "f": 17, "cat": "밥·면·빵"}, {"id": "food-047", "name": "누룽지(건조)", "base": "g", "kcal": 380, "c": 84, "p": 7, "f": 1, "cat": "밥·면·빵"}, {"id": "food-048", "name": "찰밥", "base": "g", "kcal": 165, "c": 36, "p": 3, "f": 0.4, "cat": "밥·면·빵"}, {"id": "food-05", "name": "닭가슴살(익힌 것)", "base": "g", "kcal": 165, "c": 0, "p": 31, "f": 3.6, "cat": "고기"}, {"id": "food-04", "name": "닭안심(익힌 것)", "base": "g", "kcal": 155, "c": 0, "p": 31, "f": 2.5, "cat": "고기"}, {"id": "food-03", "name": "닭다리살(익힌 것, 껍질 제거)", "base": "g", "kcal": 180, "c": 0, "p": 25, "f": 8.2, "cat": "고기"}, {"id": "food-049", "name": "닭다리살(익힌 것, 껍질 포함)", "base": "g", "kcal": 230, "c": 0, "p": 23.5, "f": 15, "cat": "고기"}, {"id": "food-050", "name": "닭날개(익힌 것)", "base": "g", "kcal": 255, "c": 0, "p": 24, "f": 17, "cat": "고기"}, {"id": "food-051", "name": "훈제 닭가슴살(제품 평균)", "base": "g", "kcal": 115, "c": 2, "p": 23, "f": 1.5, "cat": "고기"}, {"id": "food-052", "name": "닭가슴살 스테이크(1팩 100g)", "base": "ea", "kcal": 130, "c": 5, "p": 21, "f": 3, "cat": "고기"}, {"id": "food-053", "name": "닭가슴살 소시지(1개 70g)", "base": "ea", "kcal": 100, "c": 5, "p": 12, "f": 3.5, "cat": "고기"}, {"id": "food-054", "name": "후라이드 치킨", "base": "g", "kcal": 290, "c": 12, "p": 20, "f": 18, "cat": "고기"}, {"id": "food-055", "name": "양념치킨", "base": "g", "kcal": 300, "c": 18, "p": 18, "f": 17, "cat": "고기"}, {"id": "food-056", "name": "훈제오리", "base": "g", "kcal": 290, "c": 2, "p": 18, "f": 23, "cat": "고기"}, {"id": "food-06", "name": "소고기 안심(익힌 것)", "base": "g", "kcal": 210, "c": 0, "p": 29, "f": 9.5, "cat": "고기"}, {"id": "food-057", "name": "소고기 등심(익힌 것)", "base": "g", "kcal": 290, "c": 0, "p": 26, "f": 20, "cat": "고기"}, {"id": "food-058", "name": "소고기 우둔·홍두깨(익힌 것)", "base": "g", "kcal": 180, "c": 0, "p": 32, "f": 5, "cat": "고기"}, {"id": "food-059", "name": "소고기 차돌박이(익힌 것)", "base": "g", "kcal": 430, "c": 0, "p": 18, "f": 40, "cat": "고기"}, {"id": "food-060", "name": "소고기 갈비살(익힌 것)", "base": "g", "kcal": 330, "c": 0, "p": 24, "f": 26, "cat": "고기"}, {"id": "food-061", "name": "소고기 다짐육(익힌 것)", "base": "g", "kcal": 250, "c": 0, "p": 26, "f": 15, "cat": "고기"}, {"id": "food-062", "name": "소불고기(양념)", "base": "g", "kcal": 190, "c": 9, "p": 16, "f": 10, "cat": "고기"}, {"id": "food-063", "name": "소고기 장조림", "base": "g", "kcal": 160, "c": 7, "p": 24, "f": 4, "cat": "고기"}, {"id": "food-064", "name": "돼지 안심(익힌 것)", "base": "g", "kcal": 145, "c": 0, "p": 27, "f": 3.5, "cat": "고기"}, {"id": "food-065", "name": "돼지 등심(익힌 것)", "base": "g", "kcal": 195, "c": 0, "p": 29, "f": 8, "cat": "고기"}, {"id": "food-066", "name": "돼지 앞다리살(익힌 것)", "base": "g", "kcal": 250, "c": 0, "p": 27, "f": 15, "cat": "고기"}, {"id": "food-067", "name": "돼지 목살(익힌 것)", "base": "g", "kcal": 290, "c": 0, "p": 24, "f": 21, "cat": "고기"}, {"id": "food-068", "name": "삼겹살(구운 것)", "base": "g", "kcal": 500, "c": 0, "p": 19, "f": 47, "cat": "고기"}, {"id": "food-069", "name": "제육볶음", "base": "g", "kcal": 210, "c": 10, "p": 14, "f": 13, "cat": "고기"}, {"id": "food-070", "name": "수육(돼지)", "base": "g", "kcal": 230, "c": 0, "p": 25, "f": 14, "cat": "고기"}, {"id": "food-071", "name": "돈가스(1장 150g)", "base": "ea", "kcal": 450, "c": 30, "p": 25, "f": 25, "cat": "고기"}, {"id": "food-072", "name": "햄(슬라이스 1장 15g)", "base": "ea", "kcal": 25, "c": 0.5, "p": 2.7, "f": 1.3, "cat": "고기"}, {"id": "food-073", "name": "스팸류(50g)", "base": "ea", "kcal": 155, "c": 1, "p": 6.5, "f": 13.5, "cat": "고기"}, {"id": "food-074", "name": "비엔나소시지", "base": "g", "kcal": 290, "c": 5, "p": 12, "f": 25, "cat": "고기"}, {"id": "food-075", "name": "베이컨(익힌 것, 1줄 10g)", "base": "ea", "kcal": 50, "c": 0.1, "p": 3.7, "f": 3.8, "cat": "고기"}, {"id": "food-076", "name": "양고기(익힌 것)", "base": "g", "kcal": 290, "c": 0, "p": 25, "f": 21, "cat": "고기"}, {"id": "food-077", "name": "연어(익힌 것)", "base": "g", "kcal": 206, "c": 0, "p": 22, "f": 12, "cat": "생선·해산물"}, {"id": "food-078", "name": "훈제연어", "base": "g", "kcal": 117, "c": 0, "p": 18, "f": 4.3, "cat": "생선·해산물"}, {"id": "food-079", "name": "연어회", "base": "g", "kcal": 208, "c": 0, "p": 20, "f": 13, "cat": "생선·해산물"}, {"id": "food-080", "name": "광어회", "base": "g", "kcal": 100, "c": 0, "p": 21, "f": 1.5, "cat": "생선·해산물"}, {"id": "food-081", "name": "고등어(구운 것)", "base": "g", "kcal": 260, "c": 0, "p": 24, "f": 18, "cat": "생선·해산물"}, {"id": "food-082", "name": "삼치(구운 것)", "base": "g", "kcal": 160, "c": 0, "p": 23, "f": 7, "cat": "생선·해산물"}, {"id": "food-083", "name": "갈치(구운 것)", "base": "g", "kcal": 190, "c": 0, "p": 21, "f": 11, "cat": "생선·해산물"}, {"id": "food-084", "name": "꽁치(구운 것)", "base": "g", "kcal": 300, "c": 0, "p": 22, "f": 23, "cat": "생선·해산물"}, {"id": "food-085", "name": "조기(구운 것)", "base": "g", "kcal": 140, "c": 0, "p": 22, "f": 5, "cat": "생선·해산물"}, {"id": "food-086", "name": "대구(익힌 것)", "base": "g", "kcal": 105, "c": 0, "p": 23, "f": 0.9, "cat": "생선·해산물"}, {"id": "food-087", "name": "동태·명태(익힌 것)", "base": "g", "kcal": 100, "c": 0, "p": 22, "f": 1, "cat": "생선·해산물"}, {"id": "food-088", "name": "장어구이(양념)", "base": "g", "kcal": 260, "c": 5, "p": 22, "f": 17, "cat": "생선·해산물"}, {"id": "food-089", "name": "참치캔(살코기, 기름 뺀 것)", "base": "g", "kcal": 130, "c": 0, "p": 26, "f": 2.5, "cat": "생선·해산물"}, {"id": "food-090", "name": "참치캔(1캔 100g, 기름 포함)", "base": "ea", "kcal": 200, "c": 0, "p": 17, "f": 14, "cat": "생선·해산물"}, {"id": "food-091", "name": "새우(익힌 것)", "base": "g", "kcal": 100, "c": 0.2, "p": 24, "f": 0.3, "cat": "생선·해산물"}, {"id": "food-092", "name": "오징어(익힌 것)", "base": "g", "kcal": 100, "c": 3, "p": 18, "f": 1.5, "cat": "생선·해산물"}, {"id": "food-093", "name": "문어(삶은 것)", "base": "g", "kcal": 160, "c": 4, "p": 30, "f": 2, "cat": "생선·해산물"}, {"id": "food-094", "name": "바지락(삶은 것)", "base": "g", "kcal": 140, "c": 5, "p": 24, "f": 2, "cat": "생선·해산물"}, {"id": "food-095", "name": "홍합(삶은 것)", "base": "g", "kcal": 170, "c": 7, "p": 24, "f": 4.5, "cat": "생선·해산물"}, {"id": "food-096", "name": "굴(생)", "base": "g", "kcal": 70, "c": 5, "p": 9, "f": 2, "cat": "생선·해산물"}, {"id": "food-097", "name": "전복(익힌 것)", "base": "g", "kcal": 120, "c": 7, "p": 20, "f": 1, "cat": "생선·해산물"}, {"id": "food-098", "name": "어묵", "base": "g", "kcal": 140, "c": 14, "p": 11, "f": 4, "cat": "생선·해산물"}, {"id": "food-099", "name": "게맛살(1개 20g)", "base": "ea", "kcal": 20, "c": 2.5, "p": 2, "f": 0.1, "cat": "생선·해산물"}, {"id": "food-07", "name": "계란", "base": "ea", "kcal": 75, "c": 0.5, "p": 6.4, "f": 5, "cat": "계란·유제품·두부"}, {"id": "food-100", "name": "계란 흰자(1개 33g)", "base": "ea", "kcal": 17, "c": 0.2, "p": 3.6, "f": 0.1, "cat": "계란·유제품·두부"}, {"id": "food-101", "name": "계란 후라이(1개, 기름 포함)", "base": "ea", "kcal": 95, "c": 0.4, "p": 6.4, "f": 7.5, "cat": "계란·유제품·두부"}, {"id": "food-102", "name": "계란 스크램블(1개 분량)", "base": "ea", "kcal": 100, "c": 1, "p": 6.5, "f": 7.5, "cat": "계란·유제품·두부"}, {"id": "food-103", "name": "메추리알(1개 10g)", "base": "ea", "kcal": 16, "c": 0.1, "p": 1.3, "f": 1.1, "cat": "계란·유제품·두부"}, {"id": "food-12", "name": "우유", "base": "g", "kcal": 65, "c": 4.8, "p": 3.2, "f": 3.6, "cat": "계란·유제품·두부"}, {"id": "food-104", "name": "우유(1팩 200ml)", "base": "ea", "kcal": 130, "c": 9.6, "p": 6.4, "f": 7.2, "cat": "계란·유제품·두부"}, {"id": "food-105", "name": "저지방우유(1팩 200ml)", "base": "ea", "kcal": 90, "c": 10, "p": 6.6, "f": 2, "cat": "계란·유제품·두부"}, {"id": "food-106", "name": "두유(1팩 190ml)", "base": "ea", "kcal": 115, "c": 10, "p": 6, "f": 5, "cat": "계란·유제품·두부"}, {"id": "food-107", "name": "플레인 요거트", "base": "g", "kcal": 62, "c": 4.7, "p": 3.5, "f": 3.3, "cat": "계란·유제품·두부"}, {"id": "food-108", "name": "그릭요거트(무가당)", "base": "g", "kcal": 95, "c": 4, "p": 9, "f": 5, "cat": "계란·유제품·두부"}, {"id": "food-109", "name": "떠먹는 요거트(1개 85g)", "base": "ea", "kcal": 85, "c": 13, "p": 3, "f": 2, "cat": "계란·유제품·두부"}, {"id": "food-110", "name": "슬라이스 치즈(1장 20g)", "base": "ea", "kcal": 60, "c": 1, "p": 3.6, "f": 4.6, "cat": "계란·유제품·두부"}, {"id": "food-111", "name": "모짜렐라 치즈", "base": "g", "kcal": 300, "c": 3, "p": 22, "f": 22, "cat": "계란·유제품·두부"}, {"id": "food-112", "name": "코티지치즈", "base": "g", "kcal": 100, "c": 3.5, "p": 11, "f": 4.5, "cat": "계란·유제품·두부"}, {"id": "food-113", "name": "버터(1큰술 10g)", "base": "ea", "kcal": 72, "c": 0, "p": 0.1, "f": 8.1, "cat": "계란·유제품·두부"}, {"id": "food-114", "name": "두부", "base": "g", "kcal": 85, "c": 2, "p": 9, "f": 5, "cat": "계란·유제품·두부"}, {"id": "food-115", "name": "연두부(1팩 125g)", "base": "ea", "kcal": 60, "c": 2, "p": 6, "f": 3, "cat": "계란·유제품·두부"}, {"id": "food-116", "name": "순두부(1봉 350g)", "base": "ea", "kcal": 168, "c": 4, "p": 17, "f": 9, "cat": "계란·유제품·두부"}, {"id": "food-117", "name": "두부부침(기름 포함)", "base": "g", "kcal": 150, "c": 3, "p": 10, "f": 11, "cat": "계란·유제품·두부"}, {"id": "food-08", "name": "그린빈", "base": "g", "kcal": 31, "c": 7, "p": 1.8, "f": 0.1, "cat": "채소"}, {"id": "food-118", "name": "브로콜리(데친 것)", "base": "g", "kcal": 35, "c": 7, "p": 2.4, "f": 0.4, "cat": "채소"}, {"id": "food-119", "name": "브로콜리(생)", "base": "g", "kcal": 34, "c": 6.6, "p": 2.8, "f": 0.4, "cat": "채소"}, {"id": "food-120", "name": "양배추", "base": "g", "kcal": 25, "c": 5.8, "p": 1.3, "f": 0.1, "cat": "채소"}, {"id": "food-121", "name": "양상추", "base": "g", "kcal": 15, "c": 2.9, "p": 1, "f": 0.2, "cat": "채소"}, {"id": "food-122", "name": "상추", "base": "g", "kcal": 15, "c": 3, "p": 1.2, "f": 0.2, "cat": "채소"}, {"id": "food-123", "name": "깻잎", "base": "g", "kcal": 40, "c": 7, "p": 3.9, "f": 0.4, "cat": "채소"}, {"id": "food-124", "name": "시금치(데친 것)", "base": "g", "kcal": 23, "c": 3.8, "p": 3, "f": 0.3, "cat": "채소"}, {"id": "food-125", "name": "오이", "base": "g", "kcal": 15, "c": 3.6, "p": 0.7, "f": 0.1, "cat": "채소"}, {"id": "food-126", "name": "토마토", "base": "g", "kcal": 18, "c": 3.9, "p": 0.9, "f": 0.2, "cat": "채소"}, {"id": "food-127", "name": "방울토마토", "base": "g", "kcal": 20, "c": 4.2, "p": 1, "f": 0.2, "cat": "채소"}, {"id": "food-128", "name": "당근", "base": "g", "kcal": 41, "c": 9.6, "p": 0.9, "f": 0.2, "cat": "채소"}, {"id": "food-129", "name": "양파", "base": "g", "kcal": 40, "c": 9.3, "p": 1.1, "f": 0.1, "cat": "채소"}, {"id": "food-130", "name": "대파", "base": "g", "kcal": 30, "c": 7, "p": 1.5, "f": 0.3, "cat": "채소"}, {"id": "food-131", "name": "마늘", "base": "g", "kcal": 140, "c": 30, "p": 6.4, "f": 0.5, "cat": "채소"}, {"id": "food-132", "name": "풋고추", "base": "g", "kcal": 25, "c": 5.5, "p": 1.5, "f": 0.3, "cat": "채소"}, {"id": "food-133", "name": "부추", "base": "g", "kcal": 25, "c": 4, "p": 2.5, "f": 0.5, "cat": "채소"}, {"id": "food-134", "name": "느타리버섯", "base": "g", "kcal": 30, "c": 5, "p": 3, "f": 0.4, "cat": "채소"}, {"id": "food-135", "name": "양송이버섯", "base": "g", "kcal": 22, "c": 3.3, "p": 3.1, "f": 0.3, "cat": "채소"}, {"id": "food-136", "name": "새송이버섯", "base": "g", "kcal": 35, "c": 7, "p": 3, "f": 0.3, "cat": "채소"}, {"id": "food-137", "name": "팽이버섯", "base": "g", "kcal": 37, "c": 7.8, "p": 2.7, "f": 0.3, "cat": "채소"}, {"id": "food-138", "name": "애호박", "base": "g", "kcal": 20, "c": 4, "p": 1.2, "f": 0.3, "cat": "채소"}, {"id": "food-139", "name": "가지", "base": "g", "kcal": 25, "c": 6, "p": 1, "f": 0.2, "cat": "채소"}, {"id": "food-140", "name": "파프리카", "base": "g", "kcal": 30, "c": 6.5, "p": 1, "f": 0.3, "cat": "채소"}, {"id": "food-141", "name": "피망", "base": "g", "kcal": 20, "c": 4.6, "p": 0.9, "f": 0.2, "cat": "채소"}, {"id": "food-142", "name": "콩나물", "base": "g", "kcal": 30, "c": 3.5, "p": 3.5, "f": 1, "cat": "채소"}, {"id": "food-143", "name": "숙주", "base": "g", "kcal": 15, "c": 3, "p": 1.8, "f": 0.1, "cat": "채소"}, {"id": "food-144", "name": "아스파라거스", "base": "g", "kcal": 20, "c": 3.9, "p": 2.2, "f": 0.1, "cat": "채소"}, {"id": "food-145", "name": "샐러드 채소(믹스)", "base": "g", "kcal": 20, "c": 3.5, "p": 1.5, "f": 0.2, "cat": "채소"}, {"id": "food-146", "name": "배추김치", "base": "g", "kcal": 25, "c": 4.5, "p": 1.8, "f": 0.5, "cat": "채소"}, {"id": "food-147", "name": "깍두기", "base": "g", "kcal": 30, "c": 6, "p": 1.5, "f": 0.3, "cat": "채소"}, {"id": "food-148", "name": "단무지", "base": "g", "kcal": 25, "c": 6, "p": 0.3, "f": 0.1, "cat": "채소"}, {"id": "food-149", "name": "조미김(1봉 5g)", "base": "ea", "kcal": 30, "c": 1, "p": 1.7, "f": 2.2, "cat": "채소"}, {"id": "food-150", "name": "미역(불린 것)", "base": "g", "kcal": 15, "c": 3, "p": 1.2, "f": 0.2, "cat": "채소"}, {"id": "food-151", "name": "옥수수콘(캔)", "base": "g", "kcal": 80, "c": 17, "p": 2.5, "f": 1, "cat": "채소"}, {"id": "food-10", "name": "바나나", "base": "ea", "kcal": 105, "c": 27, "p": 1.3, "f": 0.4, "cat": "과일"}, {"id": "food-152", "name": "사과(1개)", "base": "ea", "kcal": 125, "c": 33, "p": 0.5, "f": 0.3, "cat": "과일"}, {"id": "food-153", "name": "배(1/4개)", "base": "ea", "kcal": 75, "c": 19, "p": 0.4, "f": 0.2, "cat": "과일"}, {"id": "food-154", "name": "귤(1개)", "base": "ea", "kcal": 35, "c": 9, "p": 0.6, "f": 0.1, "cat": "과일"}, {"id": "food-155", "name": "오렌지(1개)", "base": "ea", "kcal": 75, "c": 18, "p": 1.4, "f": 0.2, "cat": "과일"}, {"id": "food-156", "name": "딸기", "base": "g", "kcal": 35, "c": 8, "p": 0.8, "f": 0.3, "cat": "과일"}, {"id": "food-157", "name": "블루베리", "base": "g", "kcal": 57, "c": 14.5, "p": 0.7, "f": 0.3, "cat": "과일"}, {"id": "food-158", "name": "포도", "base": "g", "kcal": 65, "c": 17, "p": 0.6, "f": 0.2, "cat": "과일"}, {"id": "food-159", "name": "샤인머스캣", "base": "g", "kcal": 70, "c": 18, "p": 0.6, "f": 0.2, "cat": "과일"}, {"id": "food-160", "name": "수박", "base": "g", "kcal": 30, "c": 7.5, "p": 0.6, "f": 0.2, "cat": "과일"}, {"id": "food-161", "name": "참외", "base": "g", "kcal": 35, "c": 8.5, "p": 0.8, "f": 0.1, "cat": "과일"}, {"id": "food-162", "name": "키위(1개)", "base": "ea", "kcal": 55, "c": 13, "p": 1, "f": 0.5, "cat": "과일"}, {"id": "food-163", "name": "골드키위(1개)", "base": "ea", "kcal": 60, "c": 14, "p": 1, "f": 0.3, "cat": "과일"}, {"id": "food-164", "name": "복숭아", "base": "g", "kcal": 40, "c": 10, "p": 0.8, "f": 0.2, "cat": "과일"}, {"id": "food-165", "name": "파인애플", "base": "g", "kcal": 50, "c": 13, "p": 0.5, "f": 0.1, "cat": "과일"}, {"id": "food-166", "name": "망고", "base": "g", "kcal": 60, "c": 15, "p": 0.8, "f": 0.4, "cat": "과일"}, {"id": "food-167", "name": "자몽(1/2개)", "base": "ea", "kcal": 50, "c": 12, "p": 1, "f": 0.2, "cat": "과일"}, {"id": "food-168", "name": "아보카도(1/2개 70g)", "base": "ea", "kcal": 112, "c": 6, "p": 1.4, "f": 10.3, "cat": "과일"}, {"id": "food-169", "name": "감(1개)", "base": "ea", "kcal": 90, "c": 23, "p": 0.7, "f": 0.2, "cat": "과일"}, {"id": "food-170", "name": "체리", "base": "g", "kcal": 63, "c": 16, "p": 1, "f": 0.2, "cat": "과일"}, {"id": "food-171", "name": "건포도(30g)", "base": "ea", "kcal": 90, "c": 23, "p": 0.9, "f": 0.1, "cat": "과일"}, {"id": "food-172", "name": "아몬드(1줌 20g)", "base": "ea", "kcal": 120, "c": 4, "p": 4.3, "f": 10, "cat": "간식·음료"}, {"id": "food-173", "name": "호두(1줌 15g)", "base": "ea", "kcal": 98, "c": 2, "p": 2.3, "f": 9.8, "cat": "간식·음료"}, {"id": "food-174", "name": "땅콩(1줌 20g)", "base": "ea", "kcal": 115, "c": 3.2, "p": 5.2, "f": 9.8, "cat": "간식·음료"}, {"id": "food-175", "name": "캐슈넛(20g)", "base": "ea", "kcal": 115, "c": 6, "p": 3.6, "f": 9, "cat": "간식·음료"}, {"id": "food-176", "name": "믹스넛(1봉 25g)", "base": "ea", "kcal": 150, "c": 5, "p": 4.5, "f": 13, "cat": "간식·음료"}, {"id": "food-177", "name": "땅콩버터(1큰술 16g)", "base": "ea", "kcal": 95, "c": 3, "p": 4, "f": 8, "cat": "간식·음료"}, {"id": "food-178", "name": "밀크초콜릿(1조각 10g)", "base": "ea", "kcal": 55, "c": 6, "p": 0.7, "f": 3.2, "cat": "간식·음료"}, {"id": "food-179", "name": "다크초콜릿(1조각 10g)", "base": "ea", "kcal": 58, "c": 4.5, "p": 0.8, "f": 4.2, "cat": "간식·음료"}, {"id": "food-180", "name": "감자칩(1봉 60g)", "base": "ea", "kcal": 330, "c": 32, "p": 3.5, "f": 21, "cat": "간식·음료"}, {"id": "food-181", "name": "스낵과자(1봉 60g)", "base": "ea", "kcal": 310, "c": 40, "p": 3, "f": 15, "cat": "간식·음료"}, {"id": "food-182", "name": "쿠키(1개 15g)", "base": "ea", "kcal": 75, "c": 10, "p": 0.9, "f": 3.6, "cat": "간식·음료"}, {"id": "food-183", "name": "초코파이류(1개 35g)", "base": "ea", "kcal": 150, "c": 21, "p": 1.5, "f": 6.5, "cat": "간식·음료"}, {"id": "food-184", "name": "아이스크림 바(1개)", "base": "ea", "kcal": 120, "c": 16, "p": 1.5, "f": 6, "cat": "간식·음료"}, {"id": "food-185", "name": "소보로빵(1개 80g)", "base": "ea", "kcal": 300, "c": 42, "p": 6, "f": 12, "cat": "간식·음료"}, {"id": "food-186", "name": "단팥빵(1개 90g)", "base": "ea", "kcal": 280, "c": 52, "p": 7, "f": 5, "cat": "간식·음료"}, {"id": "food-187", "name": "조각케이크(1조각 100g)", "base": "ea", "kcal": 330, "c": 42, "p": 4, "f": 16, "cat": "간식·음료"}, {"id": "food-188", "name": "도넛(1개 60g)", "base": "ea", "kcal": 250, "c": 30, "p": 3, "f": 13, "cat": "간식·음료"}, {"id": "food-189", "name": "인절미", "base": "g", "kcal": 220, "c": 45, "p": 5, "f": 2, "cat": "간식·음료"}, {"id": "food-190", "name": "육포(30g)", "base": "ea", "kcal": 90, "c": 6, "p": 14, "f": 1, "cat": "간식·음료"}, {"id": "food-191", "name": "닭가슴살 육포(30g)", "base": "ea", "kcal": 100, "c": 4, "p": 18, "f": 1, "cat": "간식·음료"}, {"id": "food-192", "name": "고구마 말랭이(50g)", "base": "ea", "kcal": 150, "c": 35, "p": 1.5, "f": 0.3, "cat": "간식·음료"}, {"id": "food-193", "name": "팝콘(1봉 30g)", "base": "ea", "kcal": 150, "c": 17, "p": 2.5, "f": 8, "cat": "간식·음료"}, {"id": "food-194", "name": "에너지바(1개 40g)", "base": "ea", "kcal": 180, "c": 22, "p": 5, "f": 8, "cat": "간식·음료"}, {"id": "food-195", "name": "그래놀라바(1개 35g)", "base": "ea", "kcal": 150, "c": 22, "p": 3, "f": 6, "cat": "간식·음료"}, {"id": "food-196", "name": "아메리카노(1잔)", "base": "ea", "kcal": 10, "c": 1.5, "p": 0.5, "f": 0, "cat": "간식·음료"}, {"id": "food-197", "name": "카페라떼(1잔)", "base": "ea", "kcal": 180, "c": 14, "p": 9, "f": 9, "cat": "간식·음료"}, {"id": "food-198", "name": "바닐라라떼(1잔)", "base": "ea", "kcal": 250, "c": 33, "p": 8, "f": 8, "cat": "간식·음료"}, {"id": "food-199", "name": "콜라(1캔 355ml)", "base": "ea", "kcal": 150, "c": 38, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-200", "name": "제로 탄산음료(1캔)", "base": "ea", "kcal": 0, "c": 0, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-201", "name": "사이다(1캔 355ml)", "base": "ea", "kcal": 145, "c": 36, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-202", "name": "오렌지주스(1컵 200ml)", "base": "ea", "kcal": 90, "c": 21, "p": 1.4, "f": 0.2, "cat": "간식·음료"}, {"id": "food-203", "name": "스포츠음료(500ml)", "base": "ea", "kcal": 125, "c": 31, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-204", "name": "맥주(1캔 500ml)", "base": "ea", "kcal": 215, "c": 16, "p": 1.5, "f": 0, "cat": "간식·음료"}, {"id": "food-205", "name": "소주(1병 360ml)", "base": "ea", "kcal": 400, "c": 0, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-206", "name": "막걸리(1병 750ml)", "base": "ea", "kcal": 350, "c": 20, "p": 1.5, "f": 0, "cat": "간식·음료"}, {"id": "food-207", "name": "와인(1잔 150ml)", "base": "ea", "kcal": 125, "c": 4, "p": 0.1, "f": 0, "cat": "간식·음료"}, {"id": "food-208", "name": "꿀(1큰술 20g)", "base": "ea", "kcal": 60, "c": 16, "p": 0.1, "f": 0, "cat": "간식·음료"}, {"id": "food-209", "name": "설탕(1큰술 12g)", "base": "ea", "kcal": 46, "c": 12, "p": 0, "f": 0, "cat": "간식·음료"}, {"id": "food-13", "name": "NS 포대유청", "base": "g", "kcal": 387, "c": 16.3, "p": 71.7, "f": 3.8, "cat": "보충제"}, {"id": "food-14", "name": "크런틴", "base": "ea", "kcal": 180, "c": 20.4, "p": 21, "f": 4.2, "cat": "보충제"}, {"id": "food-210", "name": "유청 단백질(1스쿱 30g, 평균)", "base": "ea", "kcal": 120, "c": 3, "p": 24, "f": 1.5, "cat": "보충제"}, {"id": "food-211", "name": "분리유청 WPI(1스쿱 30g)", "base": "ea", "kcal": 110, "c": 1, "p": 26, "f": 0.5, "cat": "보충제"}, {"id": "food-212", "name": "카제인(1스쿱 33g)", "base": "ea", "kcal": 120, "c": 3, "p": 24, "f": 1, "cat": "보충제"}, {"id": "food-213", "name": "식물성 단백질(1스쿱 30g)", "base": "ea", "kcal": 115, "c": 3, "p": 21, "f": 2, "cat": "보충제"}, {"id": "food-214", "name": "프로틴바(1개 60g, 평균)", "base": "ea", "kcal": 210, "c": 22, "p": 20, "f": 7, "cat": "보충제"}, {"id": "food-215", "name": "프로틴 음료(1팩 250ml, 평균)", "base": "ea", "kcal": 150, "c": 10, "p": 20, "f": 3, "cat": "보충제"}, {"id": "food-216", "name": "게이너(1서빙 100g)", "base": "ea", "kcal": 380, "c": 65, "p": 25, "f": 3, "cat": "보충제"}, {"id": "food-217", "name": "크레아틴(5g)", "base": "ea", "kcal": 0, "c": 0, "p": 0, "f": 0, "cat": "보충제"}, {"id": "food-218", "name": "BCAA·EAA(1서빙)", "base": "ea", "kcal": 0, "c": 0, "p": 0, "f": 0, "cat": "보충제"}, {"id": "food-219", "name": "삼각김밥(참치마요)", "base": "ea", "kcal": 220, "c": 38, "p": 5.5, "f": 5, "cat": "편의점"}, {"id": "food-220", "name": "삼각김밥(비빔·불고기)", "base": "ea", "kcal": 200, "c": 38, "p": 4.5, "f": 3, "cat": "편의점"}, {"id": "food-221", "name": "편의점 김밥(1줄)", "base": "ea", "kcal": 400, "c": 65, "p": 11, "f": 10, "cat": "편의점"}, {"id": "food-222", "name": "편의점 도시락(평균)", "base": "ea", "kcal": 750, "c": 105, "p": 25, "f": 25, "cat": "편의점"}, {"id": "food-223", "name": "햄치즈 샌드위치", "base": "ea", "kcal": 330, "c": 34, "p": 14, "f": 15, "cat": "편의점"}, {"id": "food-224", "name": "에그샐러드 샌드위치", "base": "ea", "kcal": 360, "c": 32, "p": 12, "f": 20, "cat": "편의점"}, {"id": "food-225", "name": "컵밥(1개)", "base": "ea", "kcal": 500, "c": 80, "p": 12, "f": 14, "cat": "편의점"}, {"id": "food-226", "name": "닭가슴살 샐러드(1팩)", "base": "ea", "kcal": 170, "c": 10, "p": 18, "f": 6, "cat": "편의점"}, {"id": "food-227", "name": "샐러드(드레싱 제외)", "base": "ea", "kcal": 60, "c": 9, "p": 3, "f": 1.5, "cat": "편의점"}, {"id": "food-228", "name": "구운란·훈제란(1개)", "base": "ea", "kcal": 75, "c": 0.5, "p": 6.4, "f": 5, "cat": "편의점"}, {"id": "food-229", "name": "바나나우유(1개 240ml)", "base": "ea", "kcal": 210, "c": 31, "p": 7, "f": 6.5, "cat": "편의점"}, {"id": "food-230", "name": "초코우유(1팩 200ml)", "base": "ea", "kcal": 170, "c": 26, "p": 6, "f": 4.5, "cat": "편의점"}, {"id": "food-231", "name": "컵라면(큰컵)", "base": "ea", "kcal": 500, "c": 75, "p": 10, "f": 18, "cat": "편의점"}, {"id": "food-232", "name": "핫바(1개 70g)", "base": "ea", "kcal": 120, "c": 10, "p": 7, "f": 6, "cat": "편의점"}, {"id": "food-233", "name": "크림빵(1개)", "base": "ea", "kcal": 280, "c": 38, "p": 6, "f": 11, "cat": "편의점"}, {"id": "food-234", "name": "컵떡볶이(1개)", "base": "ea", "kcal": 400, "c": 80, "p": 8, "f": 5, "cat": "편의점"}, {"id": "food-235", "name": "군고구마(1개 200g)", "base": "ea", "kcal": 280, "c": 66, "p": 3, "f": 0.4, "cat": "편의점"}, {"id": "food-236", "name": "핫도그(1개)", "base": "ea", "kcal": 290, "c": 30, "p": 8, "f": 15, "cat": "편의점"}, {"id": "food-237", "name": "냉동 닭가슴살 볶음밥(1봉 200g)", "base": "ea", "kcal": 300, "c": 45, "p": 18, "f": 6, "cat": "편의점"}, {"id": "food-15", "name": "고기 반찬(회사밥 평균)", "base": "g", "kcal": 200, "c": 7, "p": 17, "f": 12, "cat": "외식"}, {"id": "food-16", "name": "밑반찬·국(회사밥 1인분)", "base": "ea", "kcal": 250, "c": 27, "p": 8, "f": 12, "cat": "외식"}, {"id": "food-238", "name": "김치찌개(1인분)", "base": "ea", "kcal": 250, "c": 10, "p": 17, "f": 16, "cat": "외식"}, {"id": "food-239", "name": "된장찌개(1인분)", "base": "ea", "kcal": 150, "c": 11, "p": 11, "f": 7, "cat": "외식"}, {"id": "food-240", "name": "순두부찌개(1인분)", "base": "ea", "kcal": 250, "c": 9, "p": 15, "f": 17, "cat": "외식"}, {"id": "food-241", "name": "부대찌개(1인분)", "base": "ea", "kcal": 500, "c": 30, "p": 25, "f": 30, "cat": "외식"}, {"id": "food-242", "name": "갈비탕(1인분)", "base": "ea", "kcal": 380, "c": 8, "p": 35, "f": 22, "cat": "외식"}, {"id": "food-243", "name": "설렁탕(밥 제외)", "base": "ea", "kcal": 230, "c": 5, "p": 22, "f": 12, "cat": "외식"}, {"id": "food-244", "name": "삼계탕(1인분)", "base": "ea", "kcal": 900, "c": 35, "p": 85, "f": 45, "cat": "외식"}, {"id": "food-245", "name": "육개장(1인분)", "base": "ea", "kcal": 260, "c": 12, "p": 22, "f": 13, "cat": "외식"}, {"id": "food-246", "name": "비빔밥(1인분)", "base": "ea", "kcal": 600, "c": 95, "p": 20, "f": 16, "cat": "외식"}, {"id": "food-247", "name": "돌솥비빔밥(1인분)", "base": "ea", "kcal": 650, "c": 100, "p": 20, "f": 18, "cat": "외식"}, {"id": "food-248", "name": "김밥(1줄)", "base": "ea", "kcal": 480, "c": 75, "p": 14, "f": 13, "cat": "외식"}, {"id": "food-249", "name": "참치김밥(1줄)", "base": "ea", "kcal": 520, "c": 70, "p": 18, "f": 18, "cat": "외식"}, {"id": "food-250", "name": "떡볶이(1인분)", "base": "ea", "kcal": 450, "c": 90, "p": 10, "f": 5, "cat": "외식"}, {"id": "food-251", "name": "라볶이(1인분)", "base": "ea", "kcal": 600, "c": 105, "p": 14, "f": 12, "cat": "외식"}, {"id": "food-252", "name": "순대(1인분 150g)", "base": "ea", "kcal": 285, "c": 40, "p": 10, "f": 9, "cat": "외식"}, {"id": "food-253", "name": "튀김(1개)", "base": "ea", "kcal": 100, "c": 10, "p": 2, "f": 6, "cat": "외식"}, {"id": "food-254", "name": "짜장면", "base": "ea", "kcal": 800, "c": 120, "p": 22, "f": 25, "cat": "외식"}, {"id": "food-255", "name": "짬뽕", "base": "ea", "kcal": 700, "c": 100, "p": 30, "f": 20, "cat": "외식"}, {"id": "food-256", "name": "볶음밥", "base": "ea", "kcal": 700, "c": 100, "p": 18, "f": 25, "cat": "외식"}, {"id": "food-257", "name": "김치볶음밥", "base": "ea", "kcal": 650, "c": 95, "p": 16, "f": 22, "cat": "외식"}, {"id": "food-258", "name": "탕수육(1인분 200g)", "base": "ea", "kcal": 520, "c": 55, "p": 20, "f": 24, "cat": "외식"}, {"id": "food-259", "name": "물냉면", "base": "ea", "kcal": 500, "c": 95, "p": 16, "f": 5, "cat": "외식"}, {"id": "food-260", "name": "비빔냉면", "base": "ea", "kcal": 600, "c": 115, "p": 15, "f": 9, "cat": "외식"}, {"id": "food-261", "name": "칼국수", "base": "ea", "kcal": 550, "c": 95, "p": 20, "f": 9, "cat": "외식"}, {"id": "food-262", "name": "잔치국수", "base": "ea", "kcal": 450, "c": 85, "p": 15, "f": 5, "cat": "외식"}, {"id": "food-263", "name": "우동", "base": "ea", "kcal": 400, "c": 75, "p": 13, "f": 5, "cat": "외식"}, {"id": "food-264", "name": "쫄면", "base": "ea", "kcal": 550, "c": 110, "p": 12, "f": 6, "cat": "외식"}, {"id": "food-265", "name": "떡국", "base": "ea", "kcal": 600, "c": 105, "p": 18, "f": 12, "cat": "외식"}, {"id": "food-266", "name": "만두(1개 30g)", "base": "ea", "kcal": 60, "c": 7, "p": 3, "f": 2.5, "cat": "외식"}, {"id": "food-267", "name": "돈가스 정식", "base": "ea", "kcal": 900, "c": 100, "p": 35, "f": 40, "cat": "외식"}, {"id": "food-268", "name": "제육덮밥", "base": "ea", "kcal": 750, "c": 110, "p": 28, "f": 20, "cat": "외식"}, {"id": "food-269", "name": "오므라이스", "base": "ea", "kcal": 700, "c": 100, "p": 20, "f": 24, "cat": "외식"}, {"id": "food-270", "name": "카레라이스", "base": "ea", "kcal": 650, "c": 110, "p": 16, "f": 16, "cat": "외식"}, {"id": "food-271", "name": "불고기덮밥", "base": "ea", "kcal": 700, "c": 110, "p": 28, "f": 15, "cat": "외식"}, {"id": "food-272", "name": "치킨마요덮밥", "base": "ea", "kcal": 750, "c": 110, "p": 25, "f": 24, "cat": "외식"}, {"id": "food-273", "name": "쌀국수(1그릇)", "base": "ea", "kcal": 450, "c": 70, "p": 25, "f": 7, "cat": "외식"}, {"id": "food-274", "name": "초밥(1개)", "base": "ea", "kcal": 50, "c": 8, "p": 2.5, "f": 0.8, "cat": "외식"}, {"id": "food-275", "name": "피자(1조각)", "base": "ea", "kcal": 300, "c": 32, "p": 13, "f": 13, "cat": "외식"}, {"id": "food-276", "name": "햄버거(기본)", "base": "ea", "kcal": 350, "c": 36, "p": 16, "f": 15, "cat": "외식"}, {"id": "food-277", "name": "불고기버거", "base": "ea", "kcal": 400, "c": 42, "p": 15, "f": 18, "cat": "외식"}, {"id": "food-278", "name": "치킨버거", "base": "ea", "kcal": 450, "c": 45, "p": 20, "f": 20, "cat": "외식"}, {"id": "food-279", "name": "감자튀김(M)", "base": "ea", "kcal": 330, "c": 42, "p": 4, "f": 16, "cat": "외식"}, {"id": "food-280", "name": "토마토 파스타", "base": "ea", "kcal": 600, "c": 90, "p": 20, "f": 16, "cat": "외식"}, {"id": "food-281", "name": "크림 파스타", "base": "ea", "kcal": 800, "c": 80, "p": 20, "f": 45, "cat": "외식"}, {"id": "food-282", "name": "마라탕(1인분)", "base": "ea", "kcal": 750, "c": 50, "p": 30, "f": 48, "cat": "외식"}, {"id": "food-283", "name": "닭갈비(1인분 300g)", "base": "ea", "kcal": 450, "c": 25, "p": 40, "f": 20, "cat": "외식"}, {"id": "food-284", "name": "보쌈(1인분 200g)", "base": "ea", "kcal": 500, "c": 5, "p": 40, "f": 35, "cat": "외식"}, {"id": "food-285", "name": "족발(1인분 200g)", "base": "ea", "kcal": 500, "c": 1, "p": 50, "f": 30, "cat": "외식"}, {"id": "food-286", "name": "곱창(1인분 200g)", "base": "ea", "kcal": 600, "c": 5, "p": 30, "f": 50, "cat": "외식"}, {"id": "food-287", "name": "샤브샤브(1인분)", "base": "ea", "kcal": 450, "c": 25, "p": 35, "f": 22, "cat": "외식"}, {"id": "food-288", "name": "닭볶음탕(1인분)", "base": "ea", "kcal": 400, "c": 20, "p": 35, "f": 20, "cat": "외식"}, {"id": "food-289", "name": "찜닭(1인분)", "base": "ea", "kcal": 600, "c": 60, "p": 40, "f": 20, "cat": "외식"}, {"id": "food-09", "name": "올리브유(1큰술 12g)", "base": "ea", "kcal": 106, "c": 0, "p": 0, "f": 12, "cat": "양념·기름"}, {"id": "food-290", "name": "식용유(1큰술 12g)", "base": "ea", "kcal": 106, "c": 0, "p": 0, "f": 12, "cat": "양념·기름"}, {"id": "food-291", "name": "참기름(1작은술 5g)", "base": "ea", "kcal": 44, "c": 0, "p": 0, "f": 5, "cat": "양념·기름"}, {"id": "food-292", "name": "마요네즈(1큰술 13g)", "base": "ea", "kcal": 90, "c": 0.3, "p": 0.2, "f": 10, "cat": "양념·기름"}, {"id": "food-293", "name": "케첩(1큰술 15g)", "base": "ea", "kcal": 17, "c": 4, "p": 0.2, "f": 0, "cat": "양념·기름"}, {"id": "food-294", "name": "고추장(1큰술 18g)", "base": "ea", "kcal": 40, "c": 8, "p": 1, "f": 0.5, "cat": "양념·기름"}, {"id": "food-295", "name": "쌈장(1큰술 18g)", "base": "ea", "kcal": 35, "c": 5, "p": 1.5, "f": 1, "cat": "양념·기름"}, {"id": "food-296", "name": "간장(1큰술 15g)", "base": "ea", "kcal": 8, "c": 1, "p": 1, "f": 0, "cat": "양념·기름"}, {"id": "food-297", "name": "스리라차(1작은술)", "base": "ea", "kcal": 5, "c": 1, "p": 0, "f": 0, "cat": "양념·기름"}, {"id": "food-298", "name": "오리엔탈 드레싱(1큰술 15g)", "base": "ea", "kcal": 40, "c": 3, "p": 0.3, "f": 3, "cat": "양념·기름"}, {"id": "food-299", "name": "발사믹 식초(1큰술)", "base": "ea", "kcal": 15, "c": 3, "p": 0, "f": 0, "cat": "양념·기름"}, {"id": "food-300", "name": "알룰로스·스테비아(1큰술)", "base": "ea", "kcal": 0, "c": 0, "p": 0, "f": 0, "cat": "양념·기름"}, {"id": "food-b001", "name": "미트리 스팀 슬라이스 저염 (1팩 150g)", "base": "ea", "kcal": 185, "c": 1, "p": 42, "f": 1.2, "cat": "미트리"}, {"id": "food-b002", "name": "미트리 스팀 슬라이스 리얼갈릭 (1팩 150g) ※라벨 확인", "base": "ea", "kcal": 220, "c": 5, "p": 42, "f": 3.8, "cat": "미트리"}, {"id": "food-b003", "name": "미트리 스팀 슬라이스 갈릭 (1팩 150g)", "base": "ea", "kcal": 175, "c": 8, "p": 29, "f": 2.9, "cat": "미트리"}, {"id": "food-b004", "name": "미트리 스팀 슬라이스 스파이시 (1팩 150g)", "base": "ea", "kcal": 200, "c": 11, "p": 32, "f": 2.7, "cat": "미트리"}, {"id": "food-b005", "name": "미트리 스팀 슬라이스 핫데리야끼 (1팩 150g)", "base": "ea", "kcal": 180, "c": 8, "p": 32, "f": 1.7, "cat": "미트리"}, {"id": "food-b006", "name": "미트리 스팀 슬라이스 크리미페퍼 (1팩 150g)", "base": "ea", "kcal": 250, "c": 6, "p": 31, "f": 11, "cat": "미트리"}, {"id": "food-b007", "name": "미트리 스팀 슬라이스 케이준 (1팩 150g)", "base": "ea", "kcal": 218, "c": 2, "p": 42, "f": 4.7, "cat": "미트리"}, {"id": "food-b008", "name": "미트리 스팀 닭가슴살 오리지널 (1팩 100g)", "base": "ea", "kcal": 115, "c": 3, "p": 23, "f": 1.1, "cat": "미트리"}, {"id": "food-b009", "name": "미트리 실온 닭가슴살 오리지널 (1팩 100g)", "base": "ea", "kcal": 110, "c": 1, "p": 22, "f": 1.5, "cat": "미트리"}, {"id": "food-b010", "name": "미트리 실온 닭가슴살 허니소이 (1팩 120g)", "base": "ea", "kcal": 145, "c": 10, "p": 22, "f": 1.8, "cat": "미트리"}, {"id": "food-b011", "name": "미트리 훈제 닭가슴살 (1팩 100g)", "base": "ea", "kcal": 115, "c": 3, "p": 23, "f": 1.4, "cat": "미트리"}, {"id": "food-b012", "name": "미트리 저염 훈제 닭가슴살 (1팩 100g)", "base": "ea", "kcal": 135, "c": 1, "p": 32, "f": 0.6, "cat": "미트리"}, {"id": "food-b013", "name": "미트리 닭가슴살볼 오리지널 (1팩 100g)", "base": "ea", "kcal": 125, "c": 8, "p": 18, "f": 2.5, "cat": "미트리"}, {"id": "food-b014", "name": "미트리 닭가슴살볼 훈제 (1팩 100g)", "base": "ea", "kcal": 125, "c": 6, "p": 17, "f": 3.4, "cat": "미트리"}, {"id": "food-b015", "name": "미트리 닭가슴살볼 청양고추 (1팩 100g)", "base": "ea", "kcal": 130, "c": 8, "p": 18, "f": 2.8, "cat": "미트리"}, {"id": "food-b016", "name": "미트리 닭가슴살볼 치즈불닭 (1팩 100g)", "base": "ea", "kcal": 155, "c": 9, "p": 16, "f": 6, "cat": "미트리"}, {"id": "food-b017", "name": "미트리 닭가슴살 한입볼 피자맛 (1팩 100g)", "base": "ea", "kcal": 175, "c": 14, "p": 18, "f": 5, "cat": "미트리"}, {"id": "food-b018", "name": "미트리 야채갈릭 미트볼 (1팩 100g)", "base": "ea", "kcal": 120, "c": 8, "p": 17, "f": 2.3, "cat": "미트리"}, {"id": "food-b019", "name": "미트리 닭가슴살 스테이크 오리지널 (1팩 100g)", "base": "ea", "kcal": 160, "c": 7, "p": 22.4, "f": 4.5, "cat": "미트리"}, {"id": "food-b020", "name": "미트리 닭가슴살 스테이크 단호박 (1팩 100g)", "base": "ea", "kcal": 140, "c": 11, "p": 18, "f": 2.8, "cat": "미트리"}, {"id": "food-b021", "name": "미트리 닭가슴살 소시지", "base": "g", "kcal": 134, "c": 3, "p": 20, "f": 5, "cat": "미트리"}, {"id": "food-b022", "name": "미트리 한끼만두", "base": "g", "kcal": 295, "c": 31, "p": 20, "f": 10, "cat": "미트리"}, {"id": "food-b023", "name": "미트리 슬림한끼 03 (1개 250g)", "base": "ea", "kcal": 270, "c": 32, "p": 23, "f": 7, "cat": "미트리"}, {"id": "food-b024", "name": "미트리 슬림한끼 02 (1개 250g)", "base": "ea", "kcal": 365, "c": 40, "p": 12, "f": 17, "cat": "미트리"}, {"id": "food-b025", "name": "미트리 영양한끼 01 (1개 250g)", "base": "ea", "kcal": 480, "c": 77, "p": 21, "f": 10, "cat": "미트리"}, {"id": "food-b026", "name": "미트리 떠먹는 닭가슴살 피자 포크&치킨 (1개 330g)", "base": "ea", "kcal": 570, "c": 56, "p": 39, "f": 21, "cat": "미트리"}, {"id": "food-b027", "name": "닥터유 프로 단백질 드링크 24g 초코 (250ml)", "base": "ea", "kcal": 151, "c": 5, "p": 24, "f": 3.9, "cat": "닥터유"}, {"id": "food-b028", "name": "닥터유 프로 단백질 드링크 40g (350ml)", "base": "ea", "kcal": 247, "c": 9.8, "p": 40, "f": 5.3, "cat": "닥터유"}, {"id": "food-b029", "name": "닥터유 프로 단백질 드링크 62g 말차 (450ml)", "base": "ea", "kcal": 329, "c": 12, "p": 62, "f": 3.7, "cat": "닥터유"}, {"id": "food-b030", "name": "닥터유 프로틴 딸기 (250ml)", "base": "ea", "kcal": 159, "c": 7, "p": 27, "f": 2.5, "cat": "닥터유"}, {"id": "food-b031", "name": "닥터유 단백질쉐이크 (245ml)", "base": "ea", "kcal": 135, "c": 3, "p": 25, "f": 2.5, "cat": "닥터유"}, {"id": "food-b032", "name": "닥터유 단백질 다이어트 (1회 42g)", "base": "ea", "kcal": 151, "c": 10, "p": 24, "f": 2.5, "cat": "닥터유"}, {"id": "food-b033", "name": "닥터유 단백질바 프로 (1개 70g) ※라벨 확인", "base": "ea", "kcal": 312, "c": 27, "p": 24, "f": 12, "cat": "닥터유"}, {"id": "food-b034", "name": "닥터유 단백질바 미니 (1개 10g)", "base": "ea", "kcal": 51, "c": 4.3, "p": 2.5, "f": 2.6, "cat": "닥터유"}, {"id": "food-b035", "name": "닥터유 단백질 칩 (1봉 60g)", "base": "ea", "kcal": 288, "c": 33, "p": 12, "f": 12, "cat": "닥터유"}, {"id": "food-b036", "name": "닥터유 에너지바 (1봉 40g)", "base": "ea", "kcal": 195, "c": 19, "p": 6, "f": 11, "cat": "닥터유"}], "bundles": [{"id": "bundle-01", "name": "회사밥", "items": [{"name": "백미밥", "amount": 200}, {"name": "고기 반찬(회사밥 평균)", "amount": 100}, {"name": "밑반찬·국(회사밥 1인분)", "amount": 1}]}]};
   function seedIfEmpty(){
     if (!localDb.isEmpty()) return;
     const data = { foods: {}, bundles: {} };
@@ -1354,7 +1646,7 @@ nav.tabs svg{width:22px;height:22px}
     const n = c => Object.keys(data[c] || {}).length;
     localDb.restore(data); migrateFoods(); $('bkText').value = ''; $('bkFile').value = '';
     curName = null; profile = { ...DEF_PROFILE, ...(data.settings?.profile || {}) };
-    bkMsg(`불러왔어요: 루틴 ${n('routine')}개, 운동 기록 ${n('logs')}세트, 식단 ${n('meals')}개, 체중 ${n('weights')}일`);
+    bkMsg(`불러왔어요: 루틴 ${n('routine')}개, 운동 기록 ${n('logs')}세트, 식단 ${n('meals')}개, 체중 ${n('weights')}일, 러닝 ${n('runs')}회`);
     render(true);
   });
 
@@ -1362,15 +1654,16 @@ nav.tabs svg{width:22px;height:22px}
   $('weekCopy').addEventListener('click', async () => {
     const ws = weekStart(today()), lines = [`[운동 기록 앱] ${label(ws)} ~ ${label(shift(ws, 6))}`];
     for (let d = ws; d <= shift(ws, 6); d = shift(d, 1)) {
-      const lg = rows.filter(r => r.date === d), ml = mealsOn(d), w = wOn(d);
-      if (!lg.length && !ml.length && !w) continue;
-      lines.push(`\n■ ${label(d)}${w ? ` · 체중 ${w.kg}kg` : ''}`);
+      const lg = rows.filter(r => r.date === d), ml = mealsOn(d), w = wOn(d), rn = runsOn(d), rp = planOn(d);
+      if (!lg.length && !ml.length && !w && !rn.length && !rp?.rest) continue;
+      lines.push(`\n■ ${label(d)}${w ? ` · 체중 ${w.kg}kg` : ''}${rp?.rest ? ` · 휴식(${rp.mode === 'postpone' ? '내일로 미룸' : '건너뜀'})` : ''}`);
+      rn.forEach(r => lines.push(`러닝 ${num(r.km)}km · ${hm(r.min)} (${pace(r.km, r.min)}/km, 소비 약 ${fmt(r.kcal)}kcal)`));
       const g = {}; lg.sort((a, b) => a.ts - b.ts).forEach(r => (g[r.exercise] = g[r.exercise] || []).push(`${num(r.weight)}×${r.reps}`));
       Object.entries(g).forEach(([ex, l]) => lines.push(`운동 ${ex}: ${l.join(', ')}`));
-      if (ml.length) { const t = sumOf(ml); lines.push(`식단 ${fmt(t.kcal)}kcal (탄 ${g1(t.c)} · 단 ${g1(t.p)} · 지 ${g1(t.f)}g)`);
+      if (ml.length) { const t = sumOf(ml), c0 = calc(); lines.push(`식단 ${fmt(t.kcal)}kcal (탄 ${g1(t.c)} · 단 ${g1(t.p)} · 지 ${g1(t.f)}g)${c0 ? ` / 목표 ${fmt(r10(c0.target) + runBonus(d))}kcal` : ''}`);
         SLOTS.forEach(sl => { const x = mealsOn(d, sl); if (x.length) lines.push(`  ${sl}: ${x.map(m => `${m.name} ${num(m.amount)}${m.unit}`).join(', ')}`); }); }
     }
-    const c = calc(); if (c) lines.push(`\n목표: ${profile.goal === 'diet' ? '다이어트' : '벌크업'} ${fmt(r10(c.target))}kcal · 탄 ${g1(c.carb)} · 최소 단백질 ${g1(c.prot)} · 지 ${g1(c.fat)}g`);
+    const c = calc(); if (c) lines.push(`\n목표: ${profile.goal === 'diet' ? '다이어트' : '벌크업'} ${fmt(r10(c.target))}kcal · 탄 ${g1(c.carb)} · 최소 단백질 ${g1(c.prot)} · 지 ${g1(c.fat)}g · 러닝 보충 ${runPct()}%`);
     const text = lines.join('\n');
     try { await navigator.clipboard.writeText(text); bkMsg('이번 주 기록을 복사했어요. Claude 채팅에 붙여넣으세요.'); }
     catch { $('bkText').value = text; bkMsg('자동 복사가 안 돼서 위 칸에 넣어 뒀어요. 전체 선택 후 복사하세요.'); }
@@ -1411,7 +1704,9 @@ nav.tabs svg{width:22px;height:22px}
       if ($('status').textContent.startsWith('저장소')) status('');
       render();
     }, () => { clearTimeout(timer); status('기록을 불러오지 못했어요. 새로고침 해 주세요.'); });
-    const sub = (coll, fn) => db.collection(coll).onSnapshot(snap => { fn(snap.docs.map(s => ({ id: s.id, ...s.data() }))); render(); }, () => status('식단 기록을 불러오지 못했어요. 새로고침 해 주세요.'));
+    const sub = (coll, fn) => db.collection(coll).onSnapshot(snap => { fn(snap.docs.map(s => ({ id: s.id, ...s.data() }))); got.add(coll); render(); }, () => status('식단 기록을 불러오지 못했어요. 새로고침 해 주세요.'));
+    sub('runs', l => { runs = l.filter(r => r.date && r.km > 0).map(r => ({ ...r, km: +r.km, min: +r.min || 0, kcal: +r.kcal || 0 })); });
+    sub('plans', l => { plans = l.filter(p => p.date); });
     sub('foods', l => { foods = l.filter(f => f.name); });
     sub('meals', l => { meals = l.filter(m => m.date && m.name); });
     sub('bundles', l => { bundles = l.filter(b => b.name && Array.isArray(b.items)); });
